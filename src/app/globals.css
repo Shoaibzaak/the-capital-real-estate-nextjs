@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection {
+  background: #c8102e;
+  color: #fff;
+}
+
+/* Softer, more premium focus rings on form controls */
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #c8102e;
+  outline-offset: 2px;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #c8102e !important;
+  box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12);
+}
+
+/* Thin, quiet scrollbar for the chat panel */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}

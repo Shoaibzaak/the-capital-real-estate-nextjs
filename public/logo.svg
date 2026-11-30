@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" role="img" aria-label="The Capital Real Estate logo">
+  <title>The Capital Real Estate</title>
+  <!--
+    Clean vector redraw of the owner's hand-drawn logo.
+    Concept kept exactly: a green "C", blue "E" bars inside it, and a red
+    ribbon/bookmark forming a house roof, with a small red square door.
+    Colours sampled from the scan: green #1fae22, blue #1d2be0, red #e30613.
+    No watermark, no page background — transparent.
+  -->
+  <!-- Green C -->
+  <path d="M 1060 120 H 380 C 190 120 88 230 88 430 C 88 630 190 740 380 740 H 1060"
+        fill="none" stroke="#1fae22" stroke-width="96" stroke-linecap="round"/>
+  <!-- Blue E bars -->
+  <rect x="260" y="300" width="700" height="84" rx="42" fill="#1d2be0"/>
+  <rect x="260" y="540" width="700" height="84" rx="42" fill="#1d2be0"/>
+  <!-- Red ribbon / house roof -->
+  <polygon points="700,260 900,260 900,860 800,730 700,860" fill="#e30613"/>
+  <!-- Small red door -->
+  <rect x="760" y="800" width="80" height="80" rx="8" fill="#e30613"/>
+</svg>

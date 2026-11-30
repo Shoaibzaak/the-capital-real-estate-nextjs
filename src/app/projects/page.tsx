@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { allListings } from "@/data/projects";
+import ProjectCard from "@/components/ProjectCard";
+
+export const metadata: Metadata = {
+  title: "Trending Projects | The Capital Real Estate",
+  description: "Samana off-plan apartments in Dubai and DHA Gujranwala and Lahore houses and plots — trending projects from The Capital Real Estate.",
+};
+
+export default function ProjectsPage() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-12">
+      <p className="text-sm font-bold uppercase tracking-widest text-brand-600">All Listings · {allListings.length} properties</p>
+      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">Trending Projects</h1>
+      <p className="mt-2 max-w-2xl text-slate-600">
+        Off-plan apartments by Samana Developers in Dubai, plus houses and plots in DHA Lahore and DHA Gujranwala. Prices are indicative starting prices — call us for the latest availability and payment plans.
+      </p>
+      <p className="mt-3">
+        <a href="/dha-gujranwala" className="font-bold text-brand-600 hover:underline">See the DHA Gujranwala price guide →</a>
+      </p>
+      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {allListings.map((p) => (
+          <ProjectCard key={p.slug} project={p} />
+        ))}
+      </div>
+    </div>
+  );
+}
