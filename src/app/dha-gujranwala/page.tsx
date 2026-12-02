@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { agency, dhaFacts, dhaListings, dhaPriceGuide, dhaSectors, formatLakh } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
+import DhaMap from "@/components/DhaMap";
 
 export const metadata: Metadata = {
   title: "DHA Gujranwala Plots, Files & Houses | The Capital Real Estate",
@@ -140,6 +141,19 @@ export default function DhaGujranwalaPage() {
           areas — on the map below. It works on mobile too: pinch to zoom and drag to
           explore the scheme before you visit our office at {agency.address}.
         </p>
+        {/* DHA map — original drawing on our own site */}
+        <div className="mt-4">
+          <DhaMap />
+        </div>
+        <p className="mt-3 text-sm text-slate-500">
+          Below is the street view — pinch to zoom and drag to explore the scheme
+          before you visit our office at {agency.address}. For DHA Gujranwala itself,
+          also see the{" "}
+          <a className="font-bold text-brand-600 hover:underline" href="https://www.dhagwa.com/" target="_blank" rel="noopener noreferrer">
+            official DHA Gujranwala site — dhagwa.com
+          </a>{" "}
+          (360 virtual tour).
+        </p>
         <div className="mt-4 overflow-hidden rounded-[24px] shadow-xl ring-1 ring-slate-200/80">
           <iframe
             title="Map — DHA Gujranwala"
@@ -150,19 +164,6 @@ export default function DhaGujranwalaPage() {
             allowFullScreen
           />
         </div>
-        <p className="mt-3 text-sm text-slate-500">
-          Plot-by-plot satellite maps:{" "}
-          <a className="font-bold text-brand-600 hover:underline" href="https://emap.pk/" target="_blank" rel="noopener noreferrer">
-            Open Pakistan satellite map — emap.pk
-          </a>{" "}
-          — note that emap.pk covers societies in Lahore, Islamabad, Rawalpindi and Karachi,
-          and does not cover Gujranwala / DHA Gujranwala yet, so use it for satellite views of
-          other cities. For DHA Gujranwala itself, see the{" "}
-          <a className="font-bold text-brand-600 hover:underline" href="https://www.dhagwa.com/" target="_blank" rel="noopener noreferrer">
-            official DHA Gujranwala site — dhagwa.com
-          </a>{" "}
-          (360 virtual tour).
-        </p>
       </section>
 
       {/* Sources + CTA */}
