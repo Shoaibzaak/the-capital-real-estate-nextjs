@@ -105,11 +105,11 @@ export default function DhaLeafletMap({ compact = false }: { compact?: boolean }
       map = L.map(mapRef.current, {
         center: [32.2856, 74.1229],
         zoom: 14,
-        layers: [satellite],
+        layers: [streets],
         scrollWheelZoom: true,
       });
       L.control.scale().addTo(map);
-      L.control.layers({ Satellite: satellite, Streets: streets }).addTo(map);
+      L.control.layers({ Streets: streets, Satellite: satellite }).addTo(map);
 
       for (const pin of PINS) {
         const color = STATUS_COLOR[pin.status];
