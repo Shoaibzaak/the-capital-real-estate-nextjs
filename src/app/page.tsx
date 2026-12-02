@@ -21,7 +21,7 @@ export default async function Home() {
     <>
       {/* Hero — search-first, like Zillow / Bayut / Zameen */}
       <section className="relative">
-        <div className="relative min-h-[680px] w-full md:h-[620px] md:min-h-0">
+        <div className="relative min-h-[500px] w-full md:h-[620px] md:min-h-0">
           <Image
             src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=80"
             alt="DHA Gujranwala at dusk"
@@ -30,20 +30,20 @@ export default async function Home() {
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/55 to-slate-950/80" />
-          <div className="relative mx-auto flex min-h-[680px] w-full max-w-7xl flex-col items-center justify-center px-4 pb-28 text-center text-white md:h-full md:pb-24">
+          <div className="relative mx-auto flex min-h-[500px] w-full max-w-7xl flex-col items-center justify-center px-4 pb-20 text-center text-white md:h-full md:pb-24">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white backdrop-blur">
               ● Office in DHA Gujranwala · Open 7 days
             </p>
-            <h1 className="mt-5 max-w-3xl text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl md:text-6xl">
+            <h1 className="mt-4 max-w-3xl text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl md:text-6xl">
               Find your next home in Gujranwala
             </h1>
-            <p className="mt-4 max-w-xl text-base text-slate-200 md:text-lg">
+            <p className="mt-3 max-w-xl text-base text-slate-200 md:text-lg">
               {agency.tagline}. DHA Gujranwala plots, files and houses, plus plots in
               DC Colony, Citi Housing, Garden Town, GEPCO Town, Ajwa City and Royal Palm City
               — with honest consultancy at every step.
             </p>
             {/* Trust signals */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-white/90">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-white/90">
               <span><strong className="text-white">{allListings.length}</strong> listings</span>
               <span className="hidden h-4 w-px bg-white/30 sm:block" />
               <span><strong className="text-white">7</strong> Gujranwala areas</span>

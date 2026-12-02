@@ -19,10 +19,10 @@ export function WhatsAppIcon({ className = "h-7 w-7" }: { className?: string }) 
 }
 
 /**
- * Floating WhatsApp button — bottom-LEFT on desktop. On phones it sits
- * bottom-RIGHT, stacked above the AI chat assistant button (also
- * bottom-right), and smaller — so it never covers the search inputs,
- * which span the full width of a phone screen.
+ * Floating WhatsApp button — bottom-LEFT on desktop and on phones
+ * (owner's preference). Smaller on phones (48px) so it covers as little
+ * as possible. Note: any fixed button can briefly cover page content
+ * while scrolling; the smaller size limits that.
  * When no WhatsApp number is configured it links to /contact instead
  * of a broken wa.me link.
  */
@@ -46,7 +46,7 @@ export default function WhatsAppButton() {
           ? "Chat with us on WhatsApp"
           : "WhatsApp coming soon — tap to contact us"
       }
-      className="fixed bottom-24 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#25d366] text-white shadow-xl ring-4 ring-white/60 transition hover:scale-105 hover:bg-[#1eb856] md:bottom-5 md:left-5 md:right-auto md:h-14 md:w-14"
+      className="fixed bottom-5 left-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#25d366] text-white shadow-xl ring-4 ring-white/60 transition hover:scale-105 hover:bg-[#1eb856] md:h-14 md:w-14"
     >
       <WhatsAppIcon className="h-6 w-6 md:h-7 md:w-7" />
       <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-brand-600 text-[10px] font-black text-white">
