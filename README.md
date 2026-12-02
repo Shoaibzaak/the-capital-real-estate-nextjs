@@ -147,8 +147,36 @@ chat assistant pick it up automatically.
    lets you add/edit projects (or use the Supabase dashboard as the admin).
 5. **Images:** upload project photos to Supabase Storage / Cloudinary and
    store their URLs in the database instead of Unsplash URLs.
-6. **Map:** replace the map placeholder on `/contact` with a Google Maps
-   embed for Office No. 16, Main Road, DHA Gujranwala.
+6. **Map:** the contact page already shows the interactive Leaflet DHA map
+   (`src/components/DhaLeafletMap.tsx`); no Google Maps embed is used.
+
+## Analytics (free) — Google Analytics 4 + Search Console
+
+The code is already in the site (`src/components/GoogleAnalytics.tsx`, wired into
+`src/app/layout.tsx`) but it is **inactive until the owner adds two values in
+Vercel** — no Measurement ID is invented anywhere in the code.
+
+Set these in Vercel → project → Settings → Environment Variables (Production),
+then redeploy:
+
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` — the GA4 Measurement ID, format `G-XXXXXXXXXX`.
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` — the Search Console HTML-tag verification
+  code (just the `content="..."` value, not the whole tag).
+
+Steps for the owner (he must do these himself — nobody can create a GA property
+in his Google account for him):
+
+1. Go to [analytics.google.com](https://analytics.google.com) → Admin → Create
+   Property → name it "The Capital Real Estate" → copy the Measurement ID (`G-...`).
+2. In Vercel, add `NEXT_PUBLIC_GA_MEASUREMENT_ID` = `G-...` (Production) and redeploy.
+3. Go to [search.google.com/search-console](https://search.google.com/search-console)
+   → Add property → URL prefix → enter the site URL (`https://the-capital-real-estate-nextjs.vercel.app`
+   for now, the own domain later) → choose "HTML tag" verification → copy the
+   `content="..."` value → add it in Vercel as `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`
+   → redeploy → back in Search Console click **Verify**.
+
+Until step 2 is done, Analytics collects nothing — the site works exactly as
+before. No Meta Pixel, no paid analytics, no cookie banner.
 
 ## Deploy
 
