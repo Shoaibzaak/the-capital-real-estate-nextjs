@@ -29,16 +29,29 @@ export default function ProjectDetail({ params }: { params: { slug: string } }) 
       <Link href="/projects" className="text-sm font-bold text-brand-600 hover:underline">← All projects</Link>
       <div className="mt-4 grid gap-10 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <div className="relative h-80 w-full overflow-hidden rounded-[24px] shadow-xl md:h-[460px]">
-            <Image src={p.image} alt={`${p.name} — ${p.location}`} fill className="object-cover" priority />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
-            <span className="absolute left-4 top-4 rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white shadow">{p.status}</span>
-            <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-800 shadow">{p.type}</span>
-            <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-2 text-white">
-              <p className="text-sm font-semibold">📍 {p.location} · {p.country}</p>
-              <p className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold backdrop-blur">{p.developer}</p>
+          {p.image ? (
+            <div className="relative h-80 w-full overflow-hidden rounded-[24px] shadow-xl md:h-[460px]">
+              <Image src={p.image} alt={`${p.name} — ${p.location}`} fill className="object-cover" priority />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
+              <span className="absolute left-4 top-4 rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white shadow">{p.status}</span>
+              <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-800 shadow">{p.type}</span>
+              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-2 text-white">
+                <p className="text-sm font-semibold">📍 {p.location} · {p.country}</p>
+                <p className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold backdrop-blur">{p.developer}</p>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="flex h-56 w-full flex-col justify-between rounded-[24px] bg-slate-900 p-6 shadow-xl md:h-72">
+              <div className="flex items-center justify-between gap-2">
+                <span className="rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white shadow">{p.status}</span>
+                <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-800 shadow">{p.type}</span>
+              </div>
+              <div className="text-white">
+                <p className="text-sm font-semibold">📍 {p.location} · {p.country}</p>
+                <p className="mt-1 text-xs font-bold text-slate-300">{p.developer}</p>
+              </div>
+            </div>
+          )}
           {/* Key facts — Zillow / Bayut style grid */}
           <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
             {[

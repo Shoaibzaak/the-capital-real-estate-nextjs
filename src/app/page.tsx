@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { agency, projects, services, values } from "@/data/projects";
+import { agency, allListings, dhaListings, services, values } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import SearchFilter from "@/components/SearchFilter";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
 
 export default function Home() {
-  const trending = projects.filter((p) => p.trending);
-  const featured = projects.filter((p) => p.featured);
+  const trending = allListings.slice(0, 6);
+  const featured = dhaListings.slice(0, 2);
 
   return (
     <>
@@ -16,7 +16,7 @@ export default function Home() {
         <div className="relative h-[560px] w-full md:h-[620px]">
           <Image
             src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=80"
-            alt="Dubai skyline at dusk"
+            alt="DHA Gujranwala at dusk"
             fill
             className="object-cover"
             priority
@@ -27,21 +27,22 @@ export default function Home() {
               ● Office in DHA Gujranwala · Open 7 days
             </p>
             <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.05] tracking-tight md:text-6xl">
-              Find your next home in Gujranwala &amp; Dubai
+              Find your next home in Gujranwala
             </h1>
             <p className="mt-4 max-w-xl text-lg text-slate-200">
-              {agency.tagline}. DHA Gujranwala and Lahore houses and plots, plus Samana
-              off-plan apartments in Dubai — with honest consultancy at every step.
+              {agency.tagline}. DHA Gujranwala plots, files and houses, plus plots in
+              DC Colony, Citi Housing, Garden Town, GEPCO Town, Ajwa City and Royal Palm City
+              — with honest consultancy at every step.
             </p>
             {/* Trust signals */}
             <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-white/90">
-              <span><strong className="text-white">29</strong> listings</span>
+              <span><strong className="text-white">{allListings.length}</strong> listings</span>
               <span className="hidden h-4 w-px bg-white/30 sm:block" />
-              <span><strong className="text-white">13</strong> Gujranwala areas</span>
+              <span><strong className="text-white">7</strong> Gujranwala areas</span>
               <span className="hidden h-4 w-px bg-white/30 sm:block" />
               <span><strong className="text-white">100%</strong> transparent deals</span>
               <span className="hidden h-4 w-px bg-white/30 sm:block" />
-              <span>Office No. 16, Main Road, DHA Gujranwala</span>
+              <span>{agency.address}</span>
             </div>
           </div>
         </div>
@@ -59,7 +60,7 @@ export default function Home() {
             <h2 className="mt-2 text-2xl font-extrabold">DHA Gujranwala plots, files &amp; houses — live price guide</h2>
             <p className="mt-2 max-w-xl text-slate-300">
               5 Marla files from PKR 16.5 lakh · located 5 Marla plots from PKR 27 lakh · possession live in
-              Sectors C &amp; G. Prices by sector, checked 29 Nov 2026.
+              Sectors C &amp; G. Prices by sector, checked 3 Dec 2026.
             </p>
           </div>
           <Link href="/dha-gujranwala" className="shrink-0 rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
@@ -73,10 +74,10 @@ export default function Home() {
         <div className="flex flex-col items-start justify-between gap-4 rounded-[24px] bg-white px-6 py-8 shadow-[0_2px_12px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/80 md:flex-row md:items-center md:px-10">
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-brand-600">All Gujranwala Societies</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-slate-900">DHA · DC Colony · Citi Housing · Master City &amp; 9 more areas</h2>
+            <h2 className="mt-2 text-2xl font-extrabold text-slate-900">DHA · DC Colony · Citi Housing · Garden Town &amp; 3 more areas</h2>
             <p className="mt-2 max-w-xl text-slate-600">
-              Every society in Gujranwala with indicative prices — from Johar City 5 Marla plots at
-              PKR 15 lakh to Satellite Town 1 Kanal houses. Checked 29 Nov 2026.
+              The 7 Gujranwala areas we cover, with indicative prices — from Ajwa City 5 Marla plots at
+              PKR 23 lakh to DHA Executive Block 1 Kanal plots. Checked 3 Dec 2026.
             </p>
           </div>
           <Link href="/gujranwala-areas" className="shrink-0 rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
@@ -89,7 +90,7 @@ export default function Home() {
       <section className="bg-white py-16 md:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 md:grid-cols-2">
           <div className="relative h-80 w-full overflow-hidden rounded-[24px] shadow-xl md:h-96">
-            <Image src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Modern house in Lahore" fill className="object-cover" />
+            <Image src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Modern house in Gujranwala" fill className="object-cover" />
           </div>
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-brand-600">Our Story</p>
@@ -116,7 +117,7 @@ export default function Home() {
           <div>
             <p className="text-sm font-bold uppercase tracking-widest text-brand-600">Trending Projects</p>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">Most in-demand right now</h2>
-            <p className="mt-2 text-slate-500">Hand-picked homes, plots and off-plan apartments — priced from the guide, verified by our office.</p>
+            <p className="mt-2 text-slate-500">Hand-picked plots and houses in Gujranwala — priced from the guide, verified by our office.</p>
           </div>
           <Link href="/projects" className="hidden font-bold text-brand-600 hover:underline md:block">View all projects →</Link>
         </div>
@@ -141,10 +142,10 @@ export default function Home() {
             ))}
           </div>
           <div className="mt-10 grid gap-6 text-center md:grid-cols-4">
-            <div><p className="text-3xl font-black text-red-400">DHA</p><p className="text-sm text-slate-300">Gujranwala office · Main Road</p></div>
+            <div><p className="text-3xl font-black text-red-400">DHA</p><p className="text-sm text-slate-300">Gujranwala office · Commercial Zone 2</p></div>
             <div><p className="text-3xl font-black text-red-400">100%</p><p className="text-sm text-slate-300">Transparent transactions</p></div>
             <div><p className="text-3xl font-black text-red-400">7 days</p><p className="text-sm text-slate-300">Open every week, 10:00 – 18:00</p></div>
-            <div><p className="text-3xl font-black text-red-400">2 cities</p><p className="text-sm text-slate-300">Lahore & Dubai, one team</p></div>
+            <div><p className="text-3xl font-black text-red-400">7 areas</p><p className="text-sm text-slate-300">Gujranwala only, one team</p></div>
           </div>
         </div>
       </section>
@@ -173,7 +174,7 @@ export default function Home() {
       <section className="bg-slate-50 py-16">
         <div className="mx-auto max-w-7xl px-4">
           <p className="text-sm font-bold uppercase tracking-widest text-brand-600">Discover New Projects</p>
-          <h2 className="mt-2 text-3xl font-extrabold text-slate-900">New launches in Dubai</h2>
+          <h2 className="mt-2 text-3xl font-extrabold text-slate-900">Featured in DHA Gujranwala</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {featured.slice(0, 2).map((p) => (
               <ProjectCard key={p.slug} project={p} />
@@ -186,9 +187,9 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-16">
         <div className="rounded-[24px] bg-gradient-to-br from-brand-600 to-brand-800 px-6 py-12 text-center text-white shadow-xl md:px-12">
           <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">Looking to buy, sell or invest?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-red-100">Tell us your budget and requirements. Our consultants will shortlist verified options and arrange viewings — in Lahore or Dubai.</p>
+          <p className="mx-auto mt-3 max-w-xl text-red-100">Tell us your budget and requirements. Our consultants will shortlist verified options and arrange viewings — in Gujranwala.</p>
           <div className="mx-auto mt-6 flex max-w-lg flex-col gap-3 sm:flex-row sm:justify-center">
-            <WhatsAppCta message="Hello The Capital Real Estate, I want to buy / sell / invest in property. Please help me." className="flex-1 px-6" />
+            <WhatsAppCta message="Hello The Capital Real Estate, I want to buy / sell / invest in property in Gujranwala. Please help me." className="flex-1 px-6" />
             <Link href="/contact" className="flex-1 rounded-full border-2 border-white px-6 py-3 text-center font-bold text-white transition hover:bg-white/10">Contact Us</Link>
           </div>
           <p className="mt-4 text-sm text-red-100">

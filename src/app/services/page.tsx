@@ -5,7 +5,7 @@ import { services } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Services — Consultancy, Buying & Selling | The Capital Real Estate",
-  description: "Property consultancy, buying and selling in Gujranwala, Lahore and Dubai with The Capital Real Estate.",
+  description: "Property consultancy, buying and selling in Gujranwala with The Capital Real Estate.",
 };
 
 export default function ServicesPage() {

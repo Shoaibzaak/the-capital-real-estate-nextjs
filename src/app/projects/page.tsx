@@ -4,7 +4,7 @@ import ProjectCard from "@/components/ProjectCard";
 
 export const metadata: Metadata = {
   title: "Trending Projects | The Capital Real Estate",
-  description: "Samana off-plan apartments in Dubai and DHA Gujranwala and Lahore houses and plots — trending projects from The Capital Real Estate.",
+  description: "Plots and houses in 7 Gujranwala areas — DHA Gujranwala, DC Colony, Garden Town, GEPCO Town, Ajwa City, Royal Palm City and Citi Housing — from The Capital Real Estate."
 };
 
 export default function ProjectsPage() {
@@ -13,7 +13,7 @@ export default function ProjectsPage() {
       <p className="text-sm font-bold uppercase tracking-widest text-brand-600">All Listings · {allListings.length} properties</p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">Trending Projects</h1>
       <p className="mt-2 max-w-2xl text-slate-600">
-        Off-plan apartments by Samana Developers in Dubai, plus houses and plots in DHA Lahore and DHA Gujranwala. Prices are indicative starting prices — call us for the latest availability and payment plans.
+        Plots and houses in 7 Gujranwala areas — DHA Gujranwala, DC Colony, Garden Town, GEPCO Town, Ajwa City, Royal Palm City and Citi Housing. Prices are indicative starting prices — call us for the latest availability and payment plans.
       </p>
       <p className="mt-3">
         <a href="/dha-gujranwala" className="font-bold text-brand-600 hover:underline">See the DHA Gujranwala price guide →</a>

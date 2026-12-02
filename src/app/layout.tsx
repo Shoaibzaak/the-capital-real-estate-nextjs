@@ -6,13 +6,13 @@ import AiAssistant from "@/components/AiAssistant";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "The Capital Real Estate | Buy, Sell Property in Gujranwala & Dubai",
+  title: "The Capital Real Estate | Buy, Sell Property in Gujranwala",
   description:
-    "The Capital Real Estate — buy, sell and invest in property in DHA Gujranwala, Lahore and Dubai. Samana off-plan projects, houses, plots and consultancy.",
-  keywords: ["real estate Gujranwala", "DHA Gujranwala", "real estate Lahore", "Dubai property", "Samana Developers", "buy property Pakistan"],
+    "The Capital Real Estate — buy, sell and invest in property in DHA Gujranwala and 6 more Gujranwala areas. Plots, files, houses and consultancy.",
+  keywords: ["real estate Gujranwala", "DHA Gujranwala", "Ajwa City Gujranwala", "DC Colony Gujranwala", "Citi Housing Gujranwala", "buy property Pakistan"],
   openGraph: {
-    title: "The Capital Real Estate | Buy, Sell Property in Gujranwala & Dubai",
-    description: "Buy, sell and invest in property in Gujranwala, Lahore and Dubai with The Capital Real Estate.",
+    title: "The Capital Real Estate | Buy, Sell Property in Gujranwala",
+    description: "Buy, sell and invest in property in Gujranwala with The Capital Real Estate.",
     type: "website",
   },
   icons: {

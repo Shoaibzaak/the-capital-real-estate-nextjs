@@ -7,7 +7,7 @@ import { CHECKED_ON, gujranwalaAreas, gujranwalaSources } from "@/data/gujranwal
 export const metadata: Metadata = {
   title: "All Gujranwala Societies — DHA, DC Colony, Citi Housing & More | The Capital Real Estate",
   description:
-    "Property in every Gujranwala society: DHA Gujranwala, DC Colony, Citi Housing, Master City, Wapda Town, Satellite Town, Model Town, People's Colony, Garden Town, Cantt, Royal Palm City, GEPCO Town and Johar City — indicative prices checked 29 Nov 2026.",
+    "Property in 7 Gujranwala areas: DHA Gujranwala, DC Colony, Citi Housing, Garden Town, GEPCO Town, Ajwa City and Royal Palm City — indicative prices checked 3 Dec 2026.",
 };
 
 export default function GujranwalaAreasPage() {
@@ -15,14 +15,12 @@ export default function GujranwalaAreasPage() {
     <div className="mx-auto max-w-7xl px-4 py-12">
       <p className="text-sm font-bold uppercase tracking-widest text-brand-600">Gujranwala · All Societies</p>
       <h1 className="mt-2 text-3xl font-extrabold text-slate-900 md:text-4xl">
-        Every Gujranwala society, in one place
+        Gujranwala areas we cover, in one place
       </h1>
       <p className="mt-3 max-w-3xl text-slate-600">
-        Our client wants to reach buyers in every part of Gujranwala — so here is the whole city:
-        DHA, DC Colony, Citi Housing, Master City, Wapda Town, Satellite Town, Model Town,
-        People&apos;s Colony, Garden Town, Cantt, Royal Palm City, GEPCO Town and Johar City.
-        Tap any area to see its sizes, highlights and indicative prices, and the listings we
-        have there. Our office is at {agency.address}.
+        We cover 7 Gujranwala areas: DHA Gujranwala, DC Colony, Citi Housing, Garden Town,
+        GEPCO Town, Ajwa City and Royal Palm City. Tap any area to see its sizes, highlights
+        and indicative prices, and the listings we have there. Our office is at {agency.address}.
       </p>
 
       <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
@@ -36,12 +34,20 @@ export default function GujranwalaAreasPage() {
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {gujranwalaAreas.map((a) => (
           <Link key={a.slug} href={`/gujranwala-areas/${a.slug}`} className="group overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:shadow-lg">
-            <div className="relative h-44 w-full">
-              <Image src={a.image} alt={a.name} fill className="object-cover transition group-hover:scale-105" />
-              <span className="absolute left-3 top-3 rounded-full bg-slate-900/85 px-3 py-1 text-xs font-bold text-white">
-                {a.status}
-              </span>
-            </div>
+            {a.image ? (
+              <div className="relative h-44 w-full">
+                <Image src={a.image} alt={a.name} fill className="object-cover transition group-hover:scale-105" />
+                <span className="absolute left-3 top-3 rounded-full bg-slate-900/85 px-3 py-1 text-xs font-bold text-white">
+                  {a.status}
+                </span>
+              </div>
+            ) : (
+              <div className="flex h-16 w-full items-center bg-slate-900 px-5">
+                <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-white">
+                  {a.status}
+                </span>
+              </div>
+            )}
             <div className="p-5">
               <h2 className="text-lg font-extrabold tracking-tight text-slate-900 group-hover:text-brand-600">{a.name}</h2>
               <p className="mt-1 text-sm text-slate-500">{a.location} · {a.sizes}</p>

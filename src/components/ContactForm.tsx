@@ -47,12 +47,12 @@ export default function ContactForm() {
           <select className="mt-1 w-full rounded-lg border px-3 py-2.5">
             <option>Buying</option>
             <option>Selling</option>
-            <option>Investing in Dubai</option>
+            <option>Investing in Gujranwala</option>
             <option>Consultancy</option>
           </select>
         </label>
         <label className="block text-sm font-semibold md:col-span-2">Message
-          <textarea required rows={4} className="mt-1 w-full rounded-lg border px-3 py-2.5" placeholder="e.g. 1 Kanal house in DHA Phase 6, budget PKR 9 crore…" />
+          <textarea required rows={4} className="mt-1 w-full rounded-lg border px-3 py-2.5" placeholder="e.g. 5 Marla plot in DHA Gujranwala, budget PKR 30 lakh…" />
         </label>
       </div>
       <button type="submit" className="mt-5 w-full rounded-full bg-brand-600 py-3 font-bold text-white hover:bg-brand-700">Send Enquiry</button>

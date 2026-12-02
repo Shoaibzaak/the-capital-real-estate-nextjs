@@ -6,8 +6,7 @@ import ProjectCard from "./ProjectCard";
 
 const MAX_BUDGETS = [
   { label: "Any budget", value: 0 },
-  { label: "Up to AED 1,000,000", value: 1000000, currency: "AED" },
-  { label: "Up to AED 1,500,000", value: 1500000, currency: "AED" },
+  { label: "Up to PKR 2,500,000", value: 2500000, currency: "PKR" },
   { label: "Up to PKR 10,000,000", value: 10000000, currency: "PKR" },
   { label: "Up to PKR 50,000,000", value: 50000000, currency: "PKR" },
   { label: "Up to PKR 100,000,000", value: 100000000, currency: "PKR" },
@@ -15,7 +14,7 @@ const MAX_BUDGETS = [
 
 export default function SearchFilter({ variant = "page" }: { variant?: "page" | "hero" }) {
   const [purpose, setPurpose] = useState<"buy" | "rent" | "all">("buy");
-  const [city, setCity] = useState<"All" | "Dubai" | "Lahore" | "Gujranwala">("All");
+  const [city, setCity] = useState<"All" | "Gujranwala">("All");
   const [type, setType] = useState<"All" | PropertyType>("All");
   const [query, setQuery] = useState("");
   const [maxBudget, setMaxBudget] = useState(0);
@@ -57,7 +56,7 @@ export default function SearchFilter({ variant = "page" }: { variant?: "page" | 
             </button>
           ))}
           <span className="ml-auto hidden text-xs font-semibold text-slate-400 md:block">
-            {filtered.length} {filtered.length === 1 ? "property" : "properties"} · Gujranwala, Lahore &amp; Dubai
+            {filtered.length} {filtered.length === 1 ? "property" : "properties"} · Gujranwala only
           </span>
         </div>
         <div className="mt-4 grid gap-3 md:grid-cols-5">
@@ -69,9 +68,7 @@ export default function SearchFilter({ variant = "page" }: { variant?: "page" | 
           />
           <select value={city} onChange={(e) => setCity(e.target.value as typeof city)} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium">
             <option value="All">All Locations</option>
-            <option value="Dubai">Dubai, UAE</option>
-            <option value="Lahore">Lahore, Pakistan</option>
-            <option value="Gujranwala">Gujranwala — all areas</option>
+            <option value="Gujranwala">Gujranwala — all 7 areas</option>
           </select>
           <select value={type} onChange={(e) => setType(e.target.value as typeof type)} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium">
             <option value="All">All Types</option>
@@ -88,7 +85,7 @@ export default function SearchFilter({ variant = "page" }: { variant?: "page" | 
         </div>
         {/* Quick location pills — the Zillow / Bayut pattern */}
         <div className="mt-4 flex flex-wrap gap-2">
-          {["DHA Gujranwala", "DC Colony", "Citi Housing", "Samana", "DHA Lahore"].map((place) => (
+          {["DHA Gujranwala", "DC Colony", "Citi Housing", "Ajwa City", "Garden Town"].map((place) => (
             <button
               key={place}
               onClick={() => setQuery(place)}

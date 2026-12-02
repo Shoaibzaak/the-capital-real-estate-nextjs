@@ -36,25 +36,41 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group overflow-hidden rounded-[20px] bg-white shadow-[0_2px_12px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(15,23,42,0.14)] hover:ring-slate-300">
       <Link href={`/projects/${project.slug}`} className="block">
-        <div className="relative h-56 w-full overflow-hidden bg-slate-200">
-          <Image
-            src={project.image}
-            alt={`${project.name} — ${project.location}`}
-            fill
-            className="object-cover transition duration-500 group-hover:scale-105"
-            sizes="(max-width: 768px) 100vw, 33vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent" />
-          <span className="absolute left-3 top-3 rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white shadow">
-            {project.status}
-          </span>
-          <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-800 shadow">
-            {project.type}
-          </span>
-          <span className="absolute bottom-3 left-3 flex items-center gap-1 text-xs font-bold text-white">
-            <PinIcon /> {project.city}, {project.country}
-          </span>
-        </div>
+        {project.image ? (
+          <div className="relative h-56 w-full overflow-hidden bg-slate-200">
+            <Image
+              src={project.image}
+              alt={`${project.name} — ${project.location}`}
+              fill
+              className="object-cover transition duration-500 group-hover:scale-105"
+              sizes="(max-width: 768px) 100vw, 33vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent" />
+            <span className="absolute left-3 top-3 rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white shadow">
+              {project.status}
+            </span>
+            <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-800 shadow">
+              {project.type}
+            </span>
+            <span className="absolute bottom-3 left-3 flex items-center gap-1 text-xs font-bold text-white">
+              <PinIcon /> {project.city}, {project.country}
+            </span>
+          </div>
+        ) : (
+          <div className="flex h-24 w-full flex-col justify-between bg-slate-900 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white shadow">
+                {project.status}
+              </span>
+              <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-800 shadow">
+                {project.type}
+              </span>
+            </div>
+            <span className="flex items-center gap-1 text-xs font-bold text-white">
+              <PinIcon /> {project.city}, {project.country}
+            </span>
+          </div>
+        )}
       </Link>
       <div className="p-5">
         <Link href={`/projects/${project.slug}`}>

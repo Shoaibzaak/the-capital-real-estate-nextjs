@@ -36,17 +36,27 @@ export default function AreaDetailPage({ params }: { params: { slug: string } })
       <h1 className="mt-2 text-3xl font-extrabold text-slate-900 md:text-4xl">{area.name}</h1>
       <p className="mt-1 text-sm font-bold text-slate-500">{area.status} · Sizes: {area.sizes}</p>
 
-      <div className="relative mt-6 h-72 w-full overflow-hidden rounded-[24px] shadow-xl md:h-96">
-        <Image src={area.image} alt={area.name} fill className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
-        <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
-          <p className="text-sm font-bold text-white">{area.location} · Gujranwala</p>
+      {area.image ? (
+        <div className="relative mt-6 h-72 w-full overflow-hidden rounded-[24px] shadow-xl md:h-96">
+          <Image src={area.image} alt={area.name} fill className="object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
+          <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
+            <p className="text-sm font-bold text-white">{area.location} · Gujranwala</p>
+            <WhatsAppCta
+              message={`Hello The Capital Real Estate, I want the live rate for ${area.name}, Gujranwala. Please share available plots / houses and prices.`}
+              className="px-5 py-2.5 text-sm shadow-lg"
+            />
+          </div>
+        </div>
+      ) : (
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[24px] bg-slate-900 px-6 py-8 text-white shadow-xl md:flex-row md:items-center">
+          <p className="text-sm font-bold">{area.location} · Gujranwala</p>
           <WhatsAppCta
             message={`Hello The Capital Real Estate, I want the live rate for ${area.name}, Gujranwala. Please share available plots / houses and prices.`}
             className="px-5 py-2.5 text-sm shadow-lg"
           />
         </div>
-      </div>
+      )}
 
       <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
         <strong>Indicative prices — checked {CHECKED_ON}.</strong> Asking ranges from public

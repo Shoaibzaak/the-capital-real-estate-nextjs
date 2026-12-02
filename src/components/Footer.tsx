@@ -11,7 +11,7 @@ export default function Footer() {
             <Image src="/logo.svg" alt="The Capital Real Estate logo" width={44} height={34} className="h-8 w-auto rounded bg-white p-0.5" />
             The <span className="text-red-400">Capital</span> Real Estate
           </p>
-          <p className="mt-2 text-sm">{agency.tagline}. A leading real estate network connecting property buyers and sellers across Pakistan and Dubai.</p>
+          <p className="mt-2 text-sm">{agency.tagline}. A leading real estate network connecting property buyers and sellers across Gujranwala and Pakistan.</p>
           <p className="mt-3 text-sm">{agency.address}</p>
         </div>
         <div>
@@ -32,8 +32,8 @@ export default function Footer() {
             <li><Link className="hover:text-white" href="/services">Consultancy</Link></li>
             <li><Link className="hover:text-white" href="/services">Buying</Link></li>
             <li><Link className="hover:text-white" href="/services">Selling</Link></li>
-            <li><Link className="hover:text-white" href="/projects">Dubai Off-Plan Projects</Link></li>
-            <li><Link className="hover:text-white" href="/projects">DHA Gujranwala & Lahore Properties</Link></li>
+            <li><Link className="hover:text-white" href="/projects">DHA Gujranwala Properties</Link></li>
+            <li><Link className="hover:text-white" href="/gujranwala-areas">All 7 Gujranwala Areas</Link></li>
           </ul>
         </div>
         <div>

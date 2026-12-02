@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { agency } from "@/data/projects";
+import { agency, allListings } from "@/data/projects";
+import { gujranwalaAreas } from "@/data/gujranwala-areas";
 
 const links = [
   { href: "/", label: "Home" },
@@ -24,7 +25,7 @@ export default function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2">
           <span>{agency.addressShort} · {agency.hours}</span>
           <span className="flex items-center gap-4">
-            <span>29 listings · 13 Gujranwala areas</span>
+            <span>{allListings.length} listings · {gujranwalaAreas.length} Gujranwala areas</span>
             <a className="hover:text-white" href={`mailto:${agency.email}`}>{agency.email}</a>
           </span>
         </div>

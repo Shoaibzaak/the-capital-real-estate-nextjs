@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { agency, values } from "@/data/projects";
+import { agency, team, values } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "About Us | The Capital Real Estate",
-  description: "Who we are, what we do, and the services The Capital Real Estate provides in Lahore and Dubai.",
+  description: "Who we are, what we do, and the services The Capital Real Estate provides in Gujranwala.",
 };
 
 export default function AboutPage() {
@@ -27,7 +27,7 @@ export default function AboutPage() {
           <h2 className="mt-8 text-2xl font-bold text-slate-900">What We Do</h2>
           <p className="mt-3 text-slate-600">
             We provide consultancy about the best investment opportunities. We thoroughly investigate profitable investment opportunities for our
-            esteemed clients and keep them updated with Lahore&apos;s existing and upcoming projects — be it short-term opportunities or the long haul.
+            esteemed clients and keep them updated with Gujranwala&apos;s existing and upcoming projects — be it short-term opportunities or the long haul.
             The Capital Real Estate is your one-stop shop for all your real estate needs.
           </p>
           <h2 className="mt-8 text-2xl font-bold text-slate-900">Our Services</h2>
@@ -50,6 +50,28 @@ export default function AboutPage() {
             <Link href="/contact" className="mt-4 inline-block rounded-full bg-brand-600 px-5 py-2.5 font-bold text-white hover:bg-brand-700">Visit or call us →</Link>
           </div>
         </div>
+      </div>
+      <h2 className="mt-16 text-2xl font-extrabold text-slate-900">Meet the team</h2>
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        {team.map((m) => (
+          <div key={m.name} className="flex gap-5 rounded-2xl border bg-white p-6 shadow-sm">
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xl font-black text-white">
+              {m.initials}
+            </span>
+            <div>
+              <h3 className="text-lg font-bold text-slate-900">{m.name}</h3>
+              <p className="text-sm font-bold text-brand-600">{m.role}</p>
+              <p className="mt-2 text-sm text-slate-600">{m.bio}</p>
+              {m.phoneDisplay && (
+                <p className="mt-3 text-sm font-semibold text-slate-800">
+                  <a className="text-brand-600 hover:underline" href={`tel:+${m.phone}`}>{m.phoneDisplay}</a>
+                  {" · "}
+                  <a className="text-brand-600 hover:underline" href={`https://wa.me/${m.phone}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                </p>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
       <h2 className="mt-16 text-2xl font-extrabold text-slate-900">Our Values</h2>
       <div className="mt-6 grid gap-6 md:grid-cols-4">

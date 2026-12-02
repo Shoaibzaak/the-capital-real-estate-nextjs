@@ -20,7 +20,7 @@ export default function AiAssistant() {
   const [messages, setMessages] = useState<Msg[]>([
     {
       role: "assistant",
-      text: "Hello! I'm the Capital Real Estate assistant — free to use, right here on the site. Ask me about prices in any Gujranwala society, DHA plots and files, Samana projects in Dubai, or our office and hours.",
+      text: "Hello! I'm the Capital Real Estate assistant — free to use, right here on the site. Ask me about prices in any Gujranwala society, DHA plots and files, Ajwa City, our team, or our office and hours.",
     },
   ]);
   const [input, setInput] = useState("");

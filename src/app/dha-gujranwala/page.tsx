@@ -6,7 +6,7 @@ import ProjectCard from "@/components/ProjectCard";
 export const metadata: Metadata = {
   title: "DHA Gujranwala Plots, Files & Houses | The Capital Real Estate",
   description:
-    "DHA Gujranwala plots, files and houses — indicative prices by sector (A, B, C, E, G, K, L, Q, Executive Block), possession status and development charges. Office No. 16, Main Road, DHA Gujranwala.",
+    "DHA Gujranwala plots, files and houses — indicative prices by sector (A1, A2, B1, B4, B5, C1–C6, D1, G, K, L, Q, Executive Block), possession status and development charges. Commercial Zone 2, South Plaza, No. 16, Third Floor, DHA Gujranwala.",
 };
 
 export default function DhaGujranwalaPage() {
@@ -130,6 +130,39 @@ export default function DhaGujranwalaPage() {
             <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
+      </section>
+
+      {/* Map */}
+      <section className="mt-12">
+        <h2 className="text-2xl font-extrabold text-slate-900">DHA Gujranwala map</h2>
+        <p className="mt-2 max-w-3xl text-slate-600">
+          See where the sectors sit — Main GT Road, the sector blocks and the commercial
+          areas — on the map below. It works on mobile too: pinch to zoom and drag to
+          explore the scheme before you visit our office at {agency.address}.
+        </p>
+        <div className="mt-4 overflow-hidden rounded-[24px] shadow-xl ring-1 ring-slate-200/80">
+          <iframe
+            title="Map — DHA Gujranwala, Gujranwala"
+            src="https://www.google.com/maps?q=DHA+Gujranwala,+Gujranwala,+Pakistan&output=embed"
+            className="h-[400px] w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+        <p className="mt-3 text-sm text-slate-500">
+          Plot-by-plot satellite maps:{" "}
+          <a className="font-bold text-brand-600 hover:underline" href="https://emap.pk/" target="_blank" rel="noopener noreferrer">
+            Open Pakistan satellite map — emap.pk
+          </a>{" "}
+          — note that emap.pk covers societies in Lahore, Islamabad, Rawalpindi and Karachi,
+          and does not cover Gujranwala / DHA Gujranwala yet, so use it for satellite views of
+          other cities. For DHA Gujranwala itself, see the{" "}
+          <a className="font-bold text-brand-600 hover:underline" href="https://www.dhagwa.com/" target="_blank" rel="noopener noreferrer">
+            official DHA Gujranwala site — dhagwa.com
+          </a>{" "}
+          (360 virtual tour).
+        </p>
       </section>
 
       {/* Sources + CTA */}
