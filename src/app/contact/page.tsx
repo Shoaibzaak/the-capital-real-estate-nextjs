@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { agency, team } from "@/data/projects";
 import ContactForm from "@/components/ContactForm";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
+
+const DhaLeafletMap = dynamic(() => import("@/components/DhaLeafletMap"), { ssr: false });
 
 export const metadata: Metadata = {
   title: "Contact Us | The Capital Real Estate",
@@ -25,23 +28,16 @@ export default function ContactPage() {
             <p className="text-xs text-slate-500">Fastest reply is usually on WhatsApp ({agency.phoneDisplay}) — or use the form / email us.</p>
           </div>
           <div className="mt-6 overflow-hidden rounded-2xl ring-1 ring-slate-200/80">
-            <iframe
-              title="Map — The Capital Real Estate office, DHA Gujranwala"
-              src="https://www.google.com/maps?q=DHA+Gujranwala,+Gujranwala,+Pakistan&output=embed"
-              className="h-64 w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+            <DhaLeafletMap compact />
             <p className="bg-white px-4 py-3 text-sm text-slate-600">
               Find us at {agency.address}.{" "}
               <a
                 className="font-bold text-brand-600 hover:underline"
-                href="https://www.google.com/maps?q=DHA+Gujranwala,+Gujranwala,+Pakistan"
+                href="https://www.openstreetmap.org/?mlat=32.2856&mlon=74.1229#map=14/32.2856/74.1229"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open in Google Maps →
+                Open in OpenStreetMap →
               </a>
             </p>
           </div>

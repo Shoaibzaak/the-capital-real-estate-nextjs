@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { agency, dhaFacts, dhaListings, dhaPriceGuide, dhaSectors, formatLakh } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
-import DhaMap from "@/components/DhaMap";
+import dynamic from "next/dynamic";
+const DhaLeafletMap = dynamic(() => import("@/components/DhaLeafletMap"), { ssr: false });
 
 export const metadata: Metadata = {
   title: "DHA Gujranwala Plots, Files & Houses | The Capital Real Estate",
@@ -141,29 +142,18 @@ export default function DhaGujranwalaPage() {
           areas — on the map below. It works on mobile too: pinch to zoom and drag to
           explore the scheme before you visit our office at {agency.address}.
         </p>
-        {/* DHA map — original drawing on our own site */}
+        {/* DHA map — interactive Leaflet map on our own site */}
         <div className="mt-4">
-          <DhaMap />
+          <DhaLeafletMap />
         </div>
         <p className="mt-3 text-sm text-slate-500">
-          Below is the street view — pinch to zoom and drag to explore the scheme
-          before you visit our office at {agency.address}. For DHA Gujranwala itself,
-          also see the{" "}
+          Switch between satellite and street view with the layer button, top right.
+          For DHA Gujranwala itself, also see the{" "}
           <a className="font-bold text-brand-600 hover:underline" href="https://www.dhagwa.com/" target="_blank" rel="noopener noreferrer">
             official DHA Gujranwala site — dhagwa.com
           </a>{" "}
           (360 virtual tour).
         </p>
-        <div className="mt-4 overflow-hidden rounded-[24px] shadow-xl ring-1 ring-slate-200/80">
-          <iframe
-            title="Map — DHA Gujranwala"
-            src="https://www.google.com/maps?q=DHA+Gujranwala,+Gujranwala,+Pakistan&output=embed"
-            className="h-[400px] w-full border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-        </div>
       </section>
 
       {/* Sources + CTA */}

@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { agency, allListings, dhaListings, services, values } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
-import DhaMap from "@/components/DhaMap";
+import dynamic from "next/dynamic";
+const DhaLeafletMap = dynamic(() => import("@/components/DhaLeafletMap"), { ssr: false });
 import SearchFilter from "@/components/SearchFilter";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
 
@@ -77,35 +78,15 @@ export default function Home() {
           DHA Gujranwala map — which plots are in which sector
         </h2>
         <p className="mt-2 max-w-3xl text-slate-600">
-          Find a sector first, then the price. Tap any sector or block on the map
+          Find a sector first, then the price. Tap any marker on the interactive map
           below to see its plot sizes and indicative prices, checked 3 Dec 2026.
-        </p>
-        <p className="mt-2 max-w-3xl text-sm font-semibold text-slate-500">
-          Schematic map — not to scale, based on DHA Gujranwala&apos;s Provisional Zoning Plan.
-          Sector boundaries can change as development progresses.
+          Switch between satellite and street view with the layer button, top right.
         </p>
 
-        {/* DHA map — original drawing on our own site. Tap a sector or block for its plots and prices. */}
+        {/* DHA map — interactive Leaflet map on our own site */}
         <div className="mt-6">
-          <DhaMap />
+          <DhaLeafletMap />
         </div>
-
-        {/* Real map — Google Maps embed */}
-        <div className="mt-6 overflow-hidden rounded-[24px] shadow-xl ring-1 ring-slate-200/80">
-          <iframe
-            title="Map — DHA Gujranwala"
-            src="https://www.google.com/maps?q=DHA+Gujranwala,+Gujranwala,+Pakistan&output=embed"
-            className="h-[400px] w-full border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-        </div>
-        <p className="mt-3 text-sm text-slate-500">
-          Zoom in on the map above to see real streets and sectors. Plot counts on the
-          drawing: Eman Holdings DHA Gujranwala sector guides. Prices: our DHA price
-          guide, checked 3 Dec 2026.
-        </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href="/dha-gujranwala" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
             See the full DHA price guide →
