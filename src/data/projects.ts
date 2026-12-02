@@ -42,7 +42,7 @@ export interface Project {
   status: "New Launch" | "Under Construction" | "Ready" | "For Sale" | "For Rent";
   handover: string;
   paymentPlan: string;
-  /** Optional: only DHA Gujranwala listings have a real image. Other areas show no image. */
+  /** Optional: only house-for-sale listings carry a photo. Plots have no image. */
   image?: string;
   tagline: string;
   description: string;
@@ -162,7 +162,7 @@ export const dhaListings: Project[] = [
     name: "5 Marla Residential Plot, Sector A — DHA Gujranwala",
     location: "Sector A, DHA Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
@@ -175,7 +175,6 @@ export const dhaListings: Project[] = [
     status: "For Sale",
     handover: "Non-possession",
     paymentPlan: "Full payment",
-    image: img("photo-1500382017468-9049fed747ef"),
     tagline: "The dearest 5 Marla sector — prime location in DHA Gujranwala.",
     description:
       "A 5 Marla residential plot in Sector A, DHA Gujranwala. Indicative asking range PKR 45–60 lakh (checked 3 Dec 2026) — confirm the live rate with the office before paying anything.",
@@ -186,7 +185,7 @@ export const dhaListings: Project[] = [
     name: "5 Marla Residential Plot, Sector K — DHA Gujranwala",
     location: "Sector K, DHA Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
@@ -199,7 +198,6 @@ export const dhaListings: Project[] = [
     status: "For Sale",
     handover: "Construction ready",
     paymentPlan: "Full payment",
-    image: img("photo-1564013799919-ab600027ffc6"),
     tagline: "Cheapest located 5 Marla plot in DHA Gujranwala.",
     description:
       "A 5 Marla residential plot in Sector K, DHA Gujranwala — the cheapest entry for a located plot. Indicative asking range PKR 27–38 lakh (checked 3 Dec 2026).",
@@ -210,7 +208,7 @@ export const dhaListings: Project[] = [
     name: "10 Marla Residential Plot, Sector C — DHA Gujranwala",
     location: "Sector C, DHA Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
@@ -223,7 +221,6 @@ export const dhaListings: Project[] = [
     status: "For Sale",
     handover: "Possession live",
     paymentPlan: "Full payment",
-    image: img("photo-1600585154340-be6161a56a0c"),
     tagline: "Possession sector — build your house now.",
     description:
       "A 10 Marla residential plot in Sector C, DHA Gujranwala, where possession is live. Indicative asking range PKR 88 lakh–1.05 crore (checked 3 Dec 2026).",
@@ -234,7 +231,7 @@ export const dhaListings: Project[] = [
     name: "10 Marla Residential Plot, Sector Q — DHA Gujranwala",
     location: "Sector Q, DHA Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
@@ -247,7 +244,6 @@ export const dhaListings: Project[] = [
     status: "For Sale",
     handover: "Non-possession",
     paymentPlan: "Full payment",
-    image: img("photo-1600596542815-ffad4c1539a9"),
     tagline: "Lowest entry for a located 10 Marla plot.",
     description:
       "A 10 Marla residential plot in Sector Q, DHA Gujranwala. Indicative asking range PKR 42–55 lakh (checked 3 Dec 2026) — the lowest entry for a located 10 Marla plot.",
@@ -258,7 +254,7 @@ export const dhaListings: Project[] = [
     name: "1 Kanal Residential Plot, Sector G — DHA Gujranwala",
     location: "Sector G, DHA Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
@@ -271,7 +267,6 @@ export const dhaListings: Project[] = [
     status: "For Sale",
     handover: "Possession live",
     paymentPlan: "Full payment",
-    image: img("photo-1600607687939-ce8a6c25118c"),
     tagline: "Possession sector — a full Kanal in settled Sector G.",
     description:
       "A 1 Kanal residential plot in Sector G, DHA Gujranwala, where possession is live. Indicative asking range PKR 1.05–1.22 crore (checked 3 Dec 2026).",
@@ -282,7 +277,7 @@ export const dhaListings: Project[] = [
     name: "1 Kanal Residential Plot, Executive Block — DHA Gujranwala",
     location: "Executive Block, DHA Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
@@ -295,7 +290,6 @@ export const dhaListings: Project[] = [
     status: "For Sale",
     handover: "Possession live",
     paymentPlan: "Full payment",
-    image: img("photo-1512917774080-9991f1c4c750"),
     tagline: "Premium Executive Block living in DHA Gujranwala.",
     description:
       "A 1 Kanal residential plot in the Executive Block, DHA Gujranwala. Indicative asking range PKR 2.75–3.25 crore (checked 3 Dec 2026) — the premium end of the scheme.",
@@ -306,7 +300,7 @@ export const dhaListings: Project[] = [
     name: "10 Marla House, Sector G — DHA Gujranwala",
     location: "Sector G, DHA Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "DHA Gujranwala",
     type: "House",
     purpose: "buy",
@@ -330,7 +324,7 @@ export const dhaListings: Project[] = [
     name: "5 Marla Residential File — DHA Gujranwala",
     location: "DHA Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
@@ -343,7 +337,6 @@ export const dhaListings: Project[] = [
     status: "For Sale",
     handover: "Ballot / allocation pending",
     paymentPlan: "Full payment",
-    image: img("photo-1600047509807-ba8f99d2cdde"),
     tagline: "The cheapest way into any DHA scheme in Punjab.",
     description:
       "A 5 Marla residential file in DHA Gujranwala (unallocated). Indicative range PKR 16.5–17 lakh (checked 3 Dec 2026). A file is not a located plot — verify allocation, dues and transfer status with DHA before paying token money.",
@@ -354,7 +347,7 @@ export const dhaListings: Project[] = [
     name: "1 Kanal Residential File — DHA Gujranwala",
     location: "DHA Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
@@ -367,7 +360,6 @@ export const dhaListings: Project[] = [
     status: "For Sale",
     handover: "Ballot / allocation pending",
     paymentPlan: "Full payment",
-    image: img("photo-1600566753086-00f18fb6b3ea"),
     tagline: "A full Kanal file at the lowest entry price.",
     description:
       "A 1 Kanal residential file in DHA Gujranwala (unallocated). Indicative range PKR 54–55 lakh (checked 3 Dec 2026). A file is not a located plot — verify allocation, dues and transfer status with DHA before paying token money.",

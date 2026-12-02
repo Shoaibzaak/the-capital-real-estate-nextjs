@@ -142,7 +142,7 @@ export default function DhaGujranwalaPage() {
         </p>
         <div className="mt-4 overflow-hidden rounded-[24px] shadow-xl ring-1 ring-slate-200/80">
           <iframe
-            title="Map — DHA Gujranwala, Gujranwala"
+            title="Map — DHA Gujranwala"
             src="https://www.google.com/maps?q=DHA+Gujranwala,+Gujranwala,+Pakistan&output=embed"
             className="h-[400px] w-full border-0"
             loading="lazy"

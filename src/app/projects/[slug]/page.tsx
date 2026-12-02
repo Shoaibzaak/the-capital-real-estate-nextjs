@@ -23,6 +23,9 @@ export default function ProjectDetail({ params }: { params: { slug: string } }) 
   const p = getProject(params.slug);
   if (!p) notFound();
   const related = allListings.filter((x) => x.slug !== p.slug && x.city === p.city).slice(0, 3);
+  // The developer name is already inside most locations
+  // ("Sector A, DHA Gujranwala") — only show it separately when it adds info.
+  const showDeveloper = !p.location.toLowerCase().includes(p.developer.toLowerCase());
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 md:py-12">
@@ -37,7 +40,9 @@ export default function ProjectDetail({ params }: { params: { slug: string } }) 
               <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-800 shadow">{p.type}</span>
               <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-2 text-white">
                 <p className="text-sm font-semibold">📍 {p.location} · {p.country}</p>
-                <p className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold backdrop-blur">{p.developer}</p>
+                {showDeveloper && (
+                  <p className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold backdrop-blur">{p.developer}</p>
+                )}
               </div>
             </div>
           ) : (
@@ -48,7 +53,7 @@ export default function ProjectDetail({ params }: { params: { slug: string } }) 
               </div>
               <div className="text-white">
                 <p className="text-sm font-semibold">📍 {p.location} · {p.country}</p>
-                <p className="mt-1 text-xs font-bold text-slate-300">{p.developer}</p>
+                {showDeveloper && <p className="mt-1 text-xs font-bold text-slate-300">{p.developer}</p>}
               </div>
             </div>
           )}
@@ -67,7 +72,7 @@ export default function ProjectDetail({ params }: { params: { slug: string } }) 
             ))}
           </div>
           <h1 className="mt-8 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">{p.name}</h1>
-          <p className="mt-2 text-slate-600">{p.location} · {p.country} · Developer: {p.developer}</p>
+          <p className="mt-2 text-slate-600">{p.location} · {p.country}{showDeveloper ? ` · Developer: ${p.developer}` : ""}</p>
           <p className="mt-4 text-lg font-medium text-slate-800">{p.tagline}</p>
           <p className="mt-3 leading-relaxed text-slate-600">{p.description}</p>
           <h2 className="mt-10 text-xl font-bold text-slate-900">Amenities</h2>

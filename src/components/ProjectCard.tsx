@@ -33,6 +33,11 @@ function PinIcon() {
 }
 
 export default function ProjectCard({ project }: { project: Project }) {
+  // Show the developer only when the location doesn't already name it —
+  // e.g. "Sector A, DHA Gujranwala" already contains "DHA Gujranwala".
+  const locationLine = project.location.toLowerCase().includes(project.developer.toLowerCase())
+    ? project.location
+    : `${project.location} · ${project.developer}`;
   return (
     <article className="group overflow-hidden rounded-[20px] bg-white shadow-[0_2px_12px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(15,23,42,0.14)] hover:ring-slate-300">
       <Link href={`/projects/${project.slug}`} className="block">
@@ -79,7 +84,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           </h3>
         </Link>
         <p className="mt-1 truncate text-sm text-slate-500">
-          {project.location} · {project.developer}
+          {locationLine}
         </p>
         <p className="mt-2 line-clamp-2 min-h-[2.5rem] text-sm text-slate-600">{project.tagline}</p>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-y border-slate-100 py-3 text-[13px] font-semibold text-slate-700">

@@ -19,10 +19,11 @@
  * rate with the office before paying anything."
  * No listing text or photo was copied from any of those sites.
  *
- * IMAGES: only DHA Gujranwala listings have images. We have no real
- * photos of plots or houses in the other 6 areas, so their listings
- * and area cards show NO image at all (text-only cards) — never a
- * generic placeholder passed off as their plot or house.
+ * IMAGES: only houses for sale show an image. Plots (and files) show NO
+ * image at all — we have no real photos of their plots, so their listings
+ * and area cards are text-only — never a generic placeholder passed off
+ * as a plot or house. The only listing with a photo is the DHA 10 Marla
+ * house in Sector G.
  *
  * This file has NO imports, so src/data/projects.ts can import it without
  * a circular dependency. The representative listings at the bottom match
@@ -47,12 +48,9 @@ export interface GujranwalaArea {
   sizes: string;
   highlights: string[];
   priceGuide: AreaPriceRow[];
-  /** Optional: only DHA Gujranwala has a real image. Other areas show no image. */
+  /** Optional: area headers have no image — only house-for-sale listings do. */
   image?: string;
 }
-
-const img = (id: string) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=80`;
 
 export const CHECKED_ON = "3 December 2026";
 
@@ -73,7 +71,6 @@ export const gujranwalaAreas: GujranwalaArea[] = [
       { size: "10 Marla", category: "Located plot", lowLakh: 42, highLakh: 105, note: "Sector Q cheapest, Sector C6 dearest" },
       { size: "1 Kanal", category: "Located plot", lowLakh: 64, highLakh: 325, note: "Executive Block 2.75–3.25 crore" },
     ],
-    image: img("photo-1500382017468-9049fed747ef"),
   },
   {
     slug: "dc-colony",
@@ -197,7 +194,7 @@ export const areaListings = [
     name: "5 Marla Plot, DC Colony — Gujranwala",
     location: "DC Colony, Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "DC Colony",
     type: "Plot",
     purpose: "buy",
@@ -220,7 +217,7 @@ export const areaListings = [
     name: "5 Marla Plot, Citi Housing Phase 1 — Gujranwala",
     location: "Citi Housing Phase 1, Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "Citi Housing",
     type: "Plot",
     purpose: "buy",
@@ -243,7 +240,7 @@ export const areaListings = [
     name: "10 Marla Plot, Garden Town — Gujranwala",
     location: "Garden Town Phase 3, Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "Garden Town",
     type: "Plot",
     purpose: "buy",
@@ -266,7 +263,7 @@ export const areaListings = [
     name: "5 Marla Plot, GEPCO Town — Gujranwala",
     location: "GEPCO Town, Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "GEPCO Town",
     type: "Plot",
     purpose: "buy",
@@ -289,7 +286,7 @@ export const areaListings = [
     name: "5 Marla Plot, Ajwa City — Gujranwala",
     location: "Ajwa City, Sialkot Bypass, Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "Dream Developers",
     type: "Plot",
     purpose: "buy",
@@ -312,7 +309,7 @@ export const areaListings = [
     name: "5 Marla Plot, Royal Palm City — Gujranwala",
     location: "Royal Palm City, Eminabad More, Gujranwala",
     city: "Gujranwala",
-    country: "Gujranwala, Pakistan",
+    country: "Pakistan",
     developer: "Royal Palm City",
     type: "Plot",
     purpose: "buy",

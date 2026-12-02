@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!area) return { title: "Area not found | The Capital Real Estate" };
   return {
     title: `${area.name} Plots & Houses — Indicative Prices | The Capital Real Estate`,
-    description: `${area.name}, Gujranwala — ${area.sizes}. Indicative prices checked ${CHECKED_ON}. ${area.description}`,
+    description: `${area.name} — ${area.sizes}. Indicative prices checked ${CHECKED_ON}. ${area.description}`,
   };
 }
 
@@ -41,18 +41,18 @@ export default function AreaDetailPage({ params }: { params: { slug: string } })
           <Image src={area.image} alt={area.name} fill className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
           <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
-            <p className="text-sm font-bold text-white">{area.location} · Gujranwala</p>
+            <p className="text-sm font-bold text-white">{area.location}</p>
             <WhatsAppCta
-              message={`Hello The Capital Real Estate, I want the live rate for ${area.name}, Gujranwala. Please share available plots / houses and prices.`}
+              message={`Hello The Capital Real Estate, I want the live rate for ${area.name}. Please share available plots / houses and prices.`}
               className="px-5 py-2.5 text-sm shadow-lg"
             />
           </div>
         </div>
       ) : (
         <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[24px] bg-slate-900 px-6 py-8 text-white shadow-xl md:flex-row md:items-center">
-          <p className="text-sm font-bold">{area.location} · Gujranwala</p>
+          <p className="text-sm font-bold">{area.location}</p>
           <WhatsAppCta
-            message={`Hello The Capital Real Estate, I want the live rate for ${area.name}, Gujranwala. Please share available plots / houses and prices.`}
+            message={`Hello The Capital Real Estate, I want the live rate for ${area.name}. Please share available plots / houses and prices.`}
             className="px-5 py-2.5 text-sm shadow-lg"
           />
         </div>

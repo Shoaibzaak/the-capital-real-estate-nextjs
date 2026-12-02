@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { agency, allListings, dhaListings, services, values } from "@/data/projects";
+import { agency, allListings, dhaListings, dhaSectors, services, values } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import SearchFilter from "@/components/SearchFilter";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
@@ -65,6 +65,106 @@ export default function Home() {
           </div>
           <Link href="/dha-gujranwala" className="shrink-0 rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
             See DHA Gujranwala →
+          </Link>
+        </div>
+      </section>
+
+      {/* DHA Gujranwala map — schematic sector map + Google Maps */}
+      <section className="mx-auto max-w-7xl px-4 pb-4 pt-6">
+        <p className="text-sm font-bold uppercase tracking-widest text-brand-600">DHA Gujranwala · Main GT Road</p>
+        <h2 className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">
+          DHA Gujranwala map — which plots are in which sector
+        </h2>
+        <p className="mt-2 max-w-3xl text-slate-600">
+          Find a sector first, then the price. Tap any sector to open the full DHA price guide
+          with prices by sector and block, checked 3 Dec 2026.
+        </p>
+        <p className="mt-2 max-w-3xl text-sm font-semibold text-slate-500">
+          Schematic map — not to scale, based on DHA Gujranwala&apos;s Provisional Zoning Plan.
+          Sector boundaries can change as development progresses.
+        </p>
+
+        {/* Schematic sector tiles — drawn in code, roughly geographic, north at top */}
+        <div className="mt-6">
+          <p className="mb-2 text-right text-xs font-bold uppercase tracking-widest text-slate-400">N ↑ North</p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { name: "Sector K", pos: "North-west · next to Future Sector, blocks K1–K9", plots: "5,422 plots", rows: ["Sector K"] },
+              { name: "Sector A", pos: "North · near Northern Entrance, next to Rachna Villas", plots: "883 plots", rows: ["Sector A1", "Sector A2"] },
+              { name: "Sector C", pos: "North · bordering Sector G, 7 blocks C1–C7", plots: "2,894 plots", rows: ["Sector C1", "Sector C2", "Sector C3", "Sector C4", "Sector C5", "Sector C6"] },
+              { name: "Sector G", pos: "North · between K/L and C, blocks G1–G4", plots: "2,150 plots", rows: ["Sector G"] },
+              { name: "Sector L", pos: "West · by the water channel, blocks L1–L6", plots: "2,039 plots", rows: ["Sector L"] },
+              { name: "Sector D", pos: "Centre · along Main Boulevard, next to DHA Office", plots: "1,329 plots", rows: ["Sector D1"] },
+              { name: "Sector H", pos: "Centre · bordering Sectors G and D", plots: null, rows: [] as string[] },
+              { name: "Sector J", pos: "One of the largest and most developed sectors", plots: "1,825 plots", rows: [] as string[] },
+              { name: "Sector Q", pos: "South-west corner · bordering ARY Laguna and water channel", plots: null, rows: ["Sector Q"] },
+              { name: "Sector B", pos: "South · along GT Road, near Main & Southern Entrances", plots: "1,653 plots", rows: ["Sector B1", "Sector B4", "Sector B5"] },
+              { name: "Sector E", pos: "East · next to Executive Block, near Baddoki Gosaian", plots: "1,300 plots", rows: [] as string[] },
+              { name: "Sector M", pos: "South · along Southern Boulevard", plots: null, rows: [] as string[] },
+              { name: "Executive Block", pos: "Premium low-density enclave between E and CZ-3", plots: "96 plots", rows: ["Executive Block"] },
+              { name: "Future Sector", pos: "North-west land bank — no plots for sale yet", plots: null, rows: [] as string[] },
+            ].map((t) => {
+              const rows = dhaSectors.filter((s) => t.rows.includes(s.sector));
+              return (
+                <Link key={t.name} href="/dha-gujranwala" className="group rounded-2xl border bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-brand-600">{t.name}</h3>
+                    {t.plots && <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{t.plots}</span>}
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-500">{t.pos}</p>
+                  {rows.length > 0 ? (
+                    <ul className="mt-3 space-y-1.5">
+                      {rows.map((r) => (
+                        <li key={r.sector} className="text-[13px] leading-snug text-slate-700">
+                          <span className="font-bold text-slate-900">{r.sector.replace("Sector ", "")}</span>
+                          {" · "}{r.sizes} · {r.priceNote}
+                          <span className="ml-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">{r.status}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-3 text-[13px] font-semibold text-slate-700">
+                      Sizes &amp; live rate — ask the office on WhatsApp →
+                    </p>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+          <p className="mt-2 text-center text-xs font-bold uppercase tracking-widest text-slate-400">
+            Main GT Road — southern edge · 3 entrances: Northern, Main &amp; Southern · Water channel on the western boundary
+          </p>
+          <p className="mt-1 text-center text-xs text-slate-400">
+            Plot counts: Eman Holdings DHA Gujranwala sector guides. Prices: our DHA price guide, checked 3 Dec 2026.
+          </p>
+        </div>
+
+        {/* Real map — Google Maps embed */}
+        <div className="mt-6 overflow-hidden rounded-[24px] shadow-xl ring-1 ring-slate-200/80">
+          <iframe
+            title="Map — DHA Gujranwala"
+            src="https://www.google.com/maps?q=DHA+Gujranwala,+Gujranwala,+Pakistan&output=embed"
+            className="h-[400px] w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+        <p className="mt-3 text-sm text-slate-500">
+          Zoom in on the map above to see real streets and sectors. For the full master plan
+          and sector-by-sector guides, see{" "}
+          <a className="font-bold text-brand-600 hover:underline" href="https://dhagrwproperties.com/blog/dha-gujranwala-master-plan-explained" target="_blank" rel="noopener noreferrer">
+            Full master plan map guide — DHA GRW Properties
+          </a>{" "}
+          and{" "}
+          <a className="font-bold text-brand-600 hover:underline" href="https://emanholdings.pk/dha-gujranwala" target="_blank" rel="noopener noreferrer">
+            Sector guides with live plot counts — Eman Holdings
+          </a>
+          . Those are outside guides, not our own maps.
+        </p>
+        <div className="mt-4">
+          <Link href="/dha-gujranwala" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
+            See the full DHA price guide →
           </Link>
         </div>
       </section>
