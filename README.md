@@ -178,6 +178,50 @@ in his Google account for him):
 Until step 2 is done, Analytics collects nothing — the site works exactly as
 before. No Meta Pixel, no paid analytics, no cookie banner.
 
+## DHA prices from a Google Sheet (free) — live since 3 Dec 2026
+
+DHA Gujranwala prices no longer live only in the code. They come from a
+Google Sheet the owner edits — **DHA only for now**; the other 6 areas still
+use the prices in the code.
+
+**How it works:** the site reads the Sheet's published CSV
+(`NEXT_PUBLIC_DHA_PRICES_CSV_URL`) and re-checks it every hour by itself
+(`revalidate = 3600` on `/` and `/dha-gujranwala`). Edit a number in the
+Sheet → the site shows it within an hour, with no code change, no GitHub
+push, no deploy. The code in `src/lib/prices.ts` parses the CSV; on any
+failure (no env var, Sheet unreachable, bad rows) it falls back to the
+prices baked into `src/data/projects.ts`, so the pages never go blank.
+
+**Sheet format** (tab "DHA Prices", headers exactly):
+`sector | block | size | price_min_lakh | price_max_lakh | status | last_checked`
+- Rows with `sector = "Guide"` build the price-guide table; `block` is the
+  category (e.g. "Residential file (unallocated)").
+- Every other row is one sector + size (e.g. "Sector A1", "A1", "5 Marla",
+  45, 56, "Non-possession"). Empty min/max = no live rate yet ("Ask the office").
+- `last_checked` is YYYY-MM-DD; the newest date is shown on the pages.
+- Template with the current prices: `dha-prices-template.csv` in this repo.
+- The Sheet must be shared **anyone with the link can VIEW** (reader only,
+  never editor) so the site can fetch the CSV without a login.
+
+**Instant refresh:** `GET /api/revalidate-prices?secret=<PRICES_REVALIDATE_SECRET>`
+revalidates `/` and `/dha-gujranwala` at once. Wrong/missing secret → 401.
+The secret is only in the Vercel env var `PRICES_REVALIDATE_SECRET`.
+
+**Env vars** (Vercel → Settings → Environment Variables, Production):
+- `NEXT_PUBLIC_DHA_PRICES_CSV_URL` — `https://docs.google.com/spreadsheets/d/<SHEET_ID>/gviz/tq?tqx=out:csv&sheet=DHA%20Prices`
+- `PRICES_REVALIDATE_SECRET` — a random string (set once, keep private).
+
+**Revert:** in the Sheet, File → Version history → pick an earlier version
+(the site picks it up within an hour, or instantly via the refresh link).
+To switch the Sheet off entirely, delete `NEXT_PUBLIC_DHA_PRICES_CSV_URL`
+in Vercel and redeploy — the site goes back to the code prices.
+
+**"How to update" tab (add to the Sheet):** 1) Edit a number in the DHA
+Prices tab. 2) The website picks it up within an hour. 3) To update
+instantly, open the refresh link above. 4) To undo, File → Version history
+→ pick an earlier version. 5) Never rename the tab or the column headers.
+Never share with "anyone can edit" — view-only link only.
+
 ## Deploy
 
 See **[DEPLOY.md](DEPLOY.md)** — exact commands to push this to GitHub

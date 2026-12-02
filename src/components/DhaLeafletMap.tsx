@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { agency, dhaSectors } from "@/data/projects";
+import { agency, dhaSectors as codeSectors, type DhaSector } from "@/data/projects";
 import "leaflet/dist/leaflet.css";
 
 /**
@@ -61,7 +61,7 @@ const PINS: SectorPin[] = [
   { key: "cz2", label: "Commercial Zone 2", short: "CZ2", lat: 32.2785, lon: 74.1435, status: "unknown", blurb: "Commercial plots on Main Boulevard — our office is here" },
 ];
 
-function popupHtml(pin: SectorPin): string {
+function popupHtml(pin: SectorPin, dhaSectors: DhaSector[], checkedOn: string): string {
   const rows = pin.match ? dhaSectors.filter((s) => s.sector.startsWith(pin.match as string)) : [];
   let body = "";
   if (pin.key === "office") {
@@ -76,10 +76,20 @@ function popupHtml(pin: SectorPin): string {
   if (pin.blurb && pin.key !== "office") {
     body += `<p style="margin:4px 0 0;color:#475569">${pin.blurb}</p>`;
   }
-  return `<div style="min-width:200px;max-width:260px"><strong style="font-size:15px">${pin.label}</strong>${body}<p style="margin:6px 0 0;font-size:12px;color:#64748b">Indicative prices, checked 3 Dec 2026. Confirm the live rate with our office.</p></div>`;
+  return `<div style="min-width:200px;max-width:260px"><strong style="font-size:15px">${pin.label}</strong>${body}<p style="margin:6px 0 0;font-size:12px;color:#64748b">Indicative prices, checked ${checkedOn}. Confirm the live rate with our office.</p></div>`;
 }
 
-export default function DhaLeafletMap({ compact = false }: { compact?: boolean }) {
+export default function DhaLeafletMap({
+  compact = false,
+  sectors,
+  checkedOn = "3 Dec 2026",
+}: {
+  compact?: boolean;
+  /** Sector prices — from the Google Sheet when the page passes them, otherwise the code data. */
+  sectors?: DhaSector[];
+  checkedOn?: string;
+}) {
+  const dhaSectors = sectors ?? codeSectors;
   const mapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -121,7 +131,7 @@ export default function DhaLeafletMap({ compact = false }: { compact?: boolean }
           iconAnchor: [15, 15],
           popupAnchor: [0, -16],
         });
-        L.marker([pin.lat, pin.lon], { icon }).addTo(map).bindPopup(popupHtml(pin));
+        L.marker([pin.lat, pin.lon], { icon }).addTo(map).bindPopup(popupHtml(pin, dhaSectors, checkedOn));
       }
     })();
 
@@ -132,7 +142,7 @@ export default function DhaLeafletMap({ compact = false }: { compact?: boolean }
         map = null;
       }
     };
-  }, []);
+  }, [dhaSectors, checkedOn]);
 
   return (
     <div>

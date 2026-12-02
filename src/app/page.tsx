@@ -1,13 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { agency, allListings, dhaListings, services, values } from "@/data/projects";
+import { getDhaPrices } from "@/lib/prices";
 import ProjectCard from "@/components/ProjectCard";
 import dynamic from "next/dynamic";
 const DhaLeafletMap = dynamic(() => import("@/components/DhaLeafletMap"), { ssr: false });
 import SearchFilter from "@/components/SearchFilter";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
 
-export default function Home() {
+export const revalidate = 3600; // Re-check the Google Sheet DHA rate sheet every hour.
+
+export default async function Home() {
+  // DHA sector prices come from the Google Sheet rate sheet when connected;
+  // otherwise the prices baked into the code are shown (same values).
+  const { sectors: dhaSectors, checkedOn } = await getDhaPrices();
   const trending = allListings.slice(0, 6);
   const featured = dhaListings.slice(0, 2);
 
@@ -62,7 +68,7 @@ export default function Home() {
             <h2 className="mt-2 text-2xl font-extrabold">DHA Gujranwala plots, files &amp; houses — live price guide</h2>
             <p className="mt-2 max-w-xl text-slate-300">
               5 Marla files from PKR 16.5 lakh · located 5 Marla plots from PKR 27 lakh · possession live in
-              Sectors C &amp; G. Prices by sector, checked 3 Dec 2026.
+              Sectors C &amp; G. Prices by sector, checked {checkedOn}.
             </p>
           </div>
           <Link href="/dha-gujranwala" className="shrink-0 rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
@@ -79,13 +85,13 @@ export default function Home() {
         </h2>
         <p className="mt-2 max-w-3xl text-slate-600">
           Find a sector first, then the price. Tap any marker on the interactive map
-          below to see its plot sizes and indicative prices, checked 3 Dec 2026.
+          below to see its plot sizes and indicative prices, checked {checkedOn}.
           Switch between satellite and street view with the layer button, top right.
         </p>
 
         {/* DHA map — interactive Leaflet map on our own site */}
         <div className="mt-6">
-          <DhaLeafletMap />
+          <DhaLeafletMap sectors={dhaSectors} checkedOn={checkedOn} />
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href="/dha-gujranwala" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">

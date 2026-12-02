@@ -1,0 +1,37 @@
+sector,block,size,price_min_lakh,price_max_lakh,status,last_checked
+Guide,Residential file (unallocated),5 Marla,16.5,17,File,2026-12-03
+Guide,Residential file (unallocated),10 Marla,29,31,File,2026-12-03
+Guide,Residential file (unallocated),1 Kanal,54,55,File,2026-12-03
+Guide,Commercial file,4 Marla,82.5,85,File,2026-12-03
+Guide,Located residential plot,5 Marla,27,60,Located plot,2026-12-03
+Guide,Located residential plot,10 Marla,42,105,Located plot,2026-12-03
+Guide,Located residential plot,1 Kanal,64,325,Located plot,2026-12-03
+Guide,Located residential plot,2 Kanal,210,610,Located plot,2026-12-03
+Guide,House (ready),10 Marla,370,420,Ready,2026-12-03
+Sector A1,A1,5 Marla,45,56,Non-possession,2026-12-03
+Sector A1,A1,10 Marla,75,82,Non-possession,2026-12-03
+Sector A2,A2,5 Marla,52,60,Non-possession,2026-12-03
+Sector A2,A2,10 Marla,85,95,Non-possession,2026-12-03
+Sector B1,B1,5 Marla,40,45,Non-possession,2026-12-03
+Sector B1,B1,10 Marla,70,78,Non-possession,2026-12-03
+Sector B4,B4,5 Marla,42,48,Non-possession,2026-12-03
+Sector B4,B4,10 Marla,82,88,Non-possession,2026-12-03
+Sector B5,B5,5 Marla,45,52,Non-possession,2026-12-03
+Sector B5,B5,10 Marla,80,88,Non-possession,2026-12-03
+Sector C1,C1,5 Marla,37,42,Possession live,2026-12-03
+Sector C2,C2,5 Marla,35,40,Possession live,2026-12-03
+Sector C3,C3,5 Marla,40,46,Non-possession,2026-12-03
+Sector C4,C4,5 Marla,42,48,Non-possession,2026-12-03
+Sector C5,C5,10 Marla,88,96.5,Possession live,2026-12-03
+Sector C6,C6,10 Marla,92,105,Non-possession,2026-12-03
+Sector D1,D1,1 Kanal,108,110,Non-possession,2026-12-03
+Sector G,G,10 Marla,66,72,Possession live,2026-12-03
+Sector G,G,1 Kanal,105,122,Possession live,2026-12-03
+Sector K,K,5 Marla,27,38,Construction ready,2026-12-03
+Sector K,K,8 Marla,,,Construction ready,2026-12-03
+Sector L,L,10 Marla,62,73,Construction ready,2026-12-03
+Sector L,L,1 Kanal,92,115,Construction ready,2026-12-03
+Sector Q,Q,10 Marla,42,55,Non-possession,2026-12-03
+Sector Q,Q,1 Kanal,64,75,Non-possession,2026-12-03
+Executive Block,Executive Block,1 Kanal,275,325,Possession live,2026-12-03
+Executive Block,Executive Block,2 Kanal,480,610,Possession live,2026-12-03
