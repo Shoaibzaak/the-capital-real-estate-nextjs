@@ -448,6 +448,8 @@ export const team: TeamMember[] = [
     role: "Chief Executive Officer (CEO)",
     initials: "ZK",
     photo: "/zahid-khan.jpg",
+    phoneDisplay: "+92 300 6469048",
+    phone: "923006469048",
     bio: "Leads The Capital Real Estate and oversees every deal, from first call to final transfer.",
   },
   {
