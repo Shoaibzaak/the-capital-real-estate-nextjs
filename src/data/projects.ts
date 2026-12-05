@@ -426,7 +426,7 @@ export const agency = {
   // If this is ever emptied, the button falls back to the /contact page
   // instead of a broken wa.me link. See README.md "WhatsApp".
   whatsappNumber: "923006469048",
-  email: "thecapitalrealestate826@gmail.com",
+  email: "za.khan251268@gmail.com",
   address: "Commercial Zone 2, South Plaza, No. 16, Third Floor, DHA Gujranwala, Pakistan",
   addressShort: "Commercial Zone 2, DHA Gujranwala",
   hours: "Mon – Sun: 10:00 – 18:00",
@@ -437,6 +437,7 @@ export interface TeamMember {
   role: string;
   initials: string;
   bio: string;
+  photo?: string;
   phoneDisplay?: string;
   phone?: string;
 }
@@ -446,6 +447,7 @@ export const team: TeamMember[] = [
     name: "Zahid Khan",
     role: "Chief Executive Officer (CEO)",
     initials: "ZK",
+    photo: "/zahid-khan.jpg",
     bio: "Leads The Capital Real Estate and oversees every deal, from first call to final transfer.",
   },
   {

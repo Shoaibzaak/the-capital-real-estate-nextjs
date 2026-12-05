@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { agency, team } from "@/data/projects";
 import ContactForm from "@/components/ContactForm";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
@@ -46,9 +47,13 @@ export default function ContactPage() {
             <div className="mt-4 space-y-4">
               {team.map((m) => (
                 <div key={m.name} className="flex gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-black text-white">
-                    {m.initials}
-                  </span>
+                  {m.photo ? (
+                    <Image src={m.photo} alt={m.name} width={48} height={48} className="h-12 w-12 shrink-0 rounded-full object-cover object-top" />
+                  ) : (
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-black text-white">
+                      {m.initials}
+                    </span>
+                  )}
                   <div>
                     <p className="font-bold text-slate-900">{m.name} <span className="font-semibold text-brand-600">· {m.role}</span></p>
                     <p className="text-sm text-slate-600">{m.bio}</p>
