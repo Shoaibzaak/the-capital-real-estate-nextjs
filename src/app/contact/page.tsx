@@ -48,7 +48,7 @@ export default function ContactPage() {
               {team.map((m) => (
                 <div key={m.name} className="flex gap-4">
                   {m.photo ? (
-                    <Image src={m.photo} alt={m.name} width={48} height={48} className="h-12 w-12 shrink-0 rounded-full object-cover object-top" />
+                    <Image src={m.photo} alt={m.name} width={96} height={96} quality={90} className="h-12 w-12 shrink-0 rounded-full object-cover object-top" />
                   ) : (
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-black text-white">
                       {m.initials}

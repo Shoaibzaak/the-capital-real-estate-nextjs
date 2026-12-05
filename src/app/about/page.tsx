@@ -56,7 +56,7 @@ export default function AboutPage() {
         {team.map((m) => (
           <div key={m.name} className="flex gap-5 rounded-2xl border bg-white p-6 shadow-sm">
             {m.photo ? (
-              <Image src={m.photo} alt={m.name} width={64} height={64} className="h-16 w-16 shrink-0 rounded-full object-cover object-top" />
+              <Image src={m.photo} alt={m.name} width={192} height={192} quality={90} className="h-24 w-24 shrink-0 rounded-full object-cover object-top" />
             ) : (
               <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xl font-black text-white">
                 {m.initials}
