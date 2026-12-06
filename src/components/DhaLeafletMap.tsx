@@ -58,7 +58,9 @@ const PINS: SectorPin[] = [
   { key: "exec", label: "Executive Block", short: "EX", lat: 32.283, lon: 74.133, status: "unknown", match: "Executive Block" },
   { key: "rachna", label: "Rachna Villas", short: "RV", lat: 32.296, lon: 74.14, status: "unknown", blurb: "Gated villa community near Sector A" },
   { key: "ary", label: "ARY Laguna", short: "AL", lat: 32.27, lon: 74.096, status: "unknown", blurb: "Residential enclave near Sector Q" },
+  { key: "cz1", label: "Commercial Zone 1", short: "CZ1", lat: 32.292, lon: 74.14, status: "unknown", match: "Commercial Zone 1", blurb: "Commercial plots near the Northern Entrance, adjoining Sector A" },
   { key: "cz2", label: "Commercial Zone 2", short: "CZ2", lat: 32.2785, lon: 74.1435, status: "unknown", match: "Commercial Zone 2", blurb: "Commercial plots on Main Boulevard — our office is here" },
+  { key: "cz3", label: "Commercial Zone 3", short: "CZ3", lat: 32.2815, lon: 74.13, status: "unknown", match: "Commercial Zone 3", blurb: "Commercial plots on Main Boulevard, next to the Executive Block" },
 ];
 
 function popupHtml(pin: SectorPin, dhaSectors: DhaSector[], checkedOn: string): string {
