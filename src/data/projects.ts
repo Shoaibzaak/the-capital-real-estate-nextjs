@@ -63,14 +63,15 @@ const img = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=80`;
 
 /**
- * DHA GUJRANWALA — public market data, checked 2026-12-03.
+ * DHA GUJRANWALA — market data, checked 2026-12-07.
  *
- * Main source: the daily-updated DHA Gujranwala plot-rates board at
- * emanholdings.pk (updated 3 Dec 2026, 00:04 PKT; 80 rates across
- * 13 sectors; board range PKR 27 lakh – 10 crore). The official DHA
- * Gujranwala site dhagwa.com publishes no rates table in text, so
- * rates are NOT claimed from dhagwa.com. Older public guides below
- * were used only for file prices, development charges and context.
+ * Main source: sector-wise rates supplied by the owner (handwritten list,
+ * 7 Dec 2026) — sector-level ranges for Sectors A, B, C, D, E, G, J, K, L,
+ * M, Q, Executive Block and Commercial Zones 1–3. The live numbers come
+ * from the Google Sheet rate sheet ("The Capital Real Estate — DHA Prices");
+ * this code copy is the fallback if the Sheet cannot be reached, so the
+ * pages never go blank. Older sources below were used only for file prices,
+ * development charges and context.
  * Sources (public market guides, NOT official DHA circulars):
  *   - DHA's own open-market price list (16–30 Sep 2026), as reported by
  *     which.pk — https://which.pk/property/gujranwala/dha-gujranwala/
@@ -99,18 +100,8 @@ export interface DhaPriceRow {
   note: string;
 }
 
-/** Indicative located-plot and file ranges, in PKR lakh. */
-export const dhaPriceGuide: DhaPriceRow[] = [
-  { size: "5 Marla", category: "Residential file (unallocated)", lowLakh: 16.5, highLakh: 17, note: "Cheapest way into any DHA scheme in Punjab" },
-  { size: "10 Marla", category: "Residential file (unallocated)", lowLakh: 29, highLakh: 31, note: "Allocation files trade higher" },
-  { size: "1 Kanal", category: "Residential file (unallocated)", lowLakh: 54, highLakh: 55, note: "Allocation files trade higher" },
-  { size: "4 Marla", category: "Commercial file", lowLakh: 82.5, highLakh: 85, note: "8 Marla commercial file ~PKR 1.6–1.7 crore" },
-  { size: "5 Marla", category: "Located residential plot", lowLakh: 27, highLakh: 60, note: "Sector K cheapest (27–38 lakh); Sector A dearest (45–60 lakh)" },
-  { size: "10 Marla", category: "Located residential plot", lowLakh: 42, highLakh: 105, note: "Sector Q cheapest (42–55 lakh); Sector C6 dearest (92 lakh–1.05 crore)" },
-  { size: "1 Kanal", category: "Located residential plot", lowLakh: 64, highLakh: 325, note: "Sector Q cheapest (64–75 lakh); Executive Block 2.75–3.25 crore" },
-  { size: "2 Kanal", category: "Located residential plot", lowLakh: 210, highLakh: 610, note: "Executive Block 4.8–6.1 crore" },
-  { size: "10 Marla", category: "House (ready)", lowLakh: 370, highLakh: 420, note: "Sector G / Sector C examples, 5 bed, 6 bath" },
-];
+/** No file/plot guide rows — the owner removed the Guide table (Dec 2026). Kept as an empty list so the DHA page hides the guide table. */
+export const dhaPriceGuide: DhaPriceRow[] = [];
 
 export interface DhaSector {
   sector: string;
@@ -120,37 +111,35 @@ export interface DhaSector {
 }
 
 export const dhaSectors: DhaSector[] = [
-  { sector: "Sector A1", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 45–56 lakh · 10 Marla PKR 75–82 lakh" },
-  { sector: "Sector A2", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 52–60 lakh · 10 Marla PKR 85–95 lakh" },
-  { sector: "Sector B1", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 40–45 lakh · 10 Marla PKR 70–78 lakh" },
-  { sector: "Sector B4", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 42–48 lakh · 10 Marla PKR 82–88 lakh" },
-  { sector: "Sector B5", status: "Non-possession", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 45–52 lakh · 10 Marla PKR 80–88 lakh" },
-  { sector: "Sector C1", status: "Possession live", sizes: "5 Marla", priceNote: "5 Marla PKR 37–42 lakh" },
-  { sector: "Sector C2", status: "Possession live", sizes: "5 Marla", priceNote: "5 Marla PKR 35–40 lakh" },
-  { sector: "Sector C3", status: "Non-possession", sizes: "5 Marla", priceNote: "5 Marla PKR 40–46 lakh" },
-  { sector: "Sector C4", status: "Non-possession", sizes: "5 Marla", priceNote: "5 Marla PKR 42–48 lakh" },
-  { sector: "Sector C5", status: "Possession live", sizes: "10 Marla", priceNote: "10 Marla PKR 88–96.5 lakh" },
-  { sector: "Sector C6", status: "Non-possession", sizes: "10 Marla", priceNote: "10 Marla PKR 92 lakh–1.05 crore" },
-  { sector: "Sector D1", status: "Non-possession", sizes: "1 Kanal", priceNote: "1 Kanal PKR 1.08–1.10 crore" },
-  { sector: "Sector G", status: "Possession live", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 66–72 lakh · 1 Kanal PKR 1.05–1.22 crore" },
-  { sector: "Sector K", status: "Construction ready", sizes: "5, 8 Marla", priceNote: "5 Marla PKR 27–38 lakh — cheapest entry for a located plot" },
-  { sector: "Sector L", status: "Construction ready", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 62–73 lakh · 1 Kanal PKR 92 lakh–1.15 crore" },
-  { sector: "Sector Q", status: "Non-possession", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 42–55 lakh · 1 Kanal PKR 64–75 lakh — lowest entry for a located plot" },
-  { sector: "Executive Block", status: "Possession live", sizes: "1, 2 Kanal", priceNote: "1 Kanal PKR 2.75–3.25 crore · 2 Kanal PKR 4.8–6.1 crore" },
+  { sector: "Sector A", status: "", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 45–55 lakh · 10 Marla PKR 75–95 lakh" },
+  { sector: "Sector B", status: "", sizes: "5, 10 Marla, 1 Kanal", priceNote: "5 Marla PKR 40–45 lakh · 10 Marla PKR 70–85 lakh · 1 Kanal PKR 1.05–1.25 crore" },
+  { sector: "Sector C", status: "", sizes: "5, 10 Marla", priceNote: "5 Marla PKR 32–55 lakh · 10 Marla PKR 95 lakh–1.05 crore" },
+  { sector: "Sector D", status: "", sizes: "1, 2 Kanal", priceNote: "1 Kanal PKR 1.25–1.35 crore · 2 Kanal PKR 2.5–3 crore" },
+  { sector: "Sector E", status: "", sizes: "5, 10 Marla, 1 Kanal", priceNote: "5 Marla PKR 30–35 lakh · 10 Marla PKR 65–75 lakh · 1 Kanal PKR 1.05–1.25 crore" },
+  { sector: "Sector G", status: "", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 85 lakh–1.25 crore · 1 Kanal PKR 1.05–1.35 crore" },
+  { sector: "Sector J", status: "", sizes: "10 Marla, 1, 2 Kanal", priceNote: "10 Marla PKR 75–95 lakh · 1 Kanal PKR 1.20–1.35 crore · 2 Kanal PKR 1.5–3 crore" },
+  { sector: "Sector K", status: "", sizes: "5, 8 Marla", priceNote: "5 Marla PKR 23–35 lakh — cheapest entry for a located plot · 8 Marla PKR 46–55 lakh" },
+  { sector: "Sector L", status: "", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 65–75 lakh · 1 Kanal PKR 95 lakh–2.25 crore" },
+  { sector: "Sector M", status: "", sizes: "1, 2 Kanal", priceNote: "1 Kanal PKR 72–85 lakh · 2 Kanal PKR 1.75–2.25 crore" },
+  { sector: "Sector Q", status: "", sizes: "10 Marla, 1 Kanal", priceNote: "10 Marla PKR 35–90 lakh · 1 Kanal PKR 50–55 lakh" },
+  { sector: "Executive Block", status: "", sizes: "1, 2 Kanal", priceNote: "1 Kanal PKR 2.5–3 crore · 2 Kanal PKR 4–4.5 crore" },
+  { sector: "Commercial Zone 1", status: "", sizes: "4 Marla", priceNote: "4 Marla PKR 2.25–2.35 crore" },
+  { sector: "Commercial Zone 2 North", status: "", sizes: "4 Marla", priceNote: "4 Marla PKR 2.25–3 crore" },
+  { sector: "Commercial Zone 2 South", status: "", sizes: "4 Marla", priceNote: "4 Marla PKR 2.25–3.5 crore" },
+  { sector: "Commercial Zone 3", status: "", sizes: "4 Marla", priceNote: "4 Marla PKR 2.35–3.5 crore" },
 ];
 
 export const dhaFacts = {
   location: "Main GT Road, Gujranwala",
   size: "About 11,000 kanal, Phase 1, Sectors A to Q",
-  possession: "Possession live in Sectors C and G; Sectors K and L construction-ready",
   ballots:
     "3rd location ballot held late April 2026; 4th Smart Ballot on 17 September 2026 allotted plots to 2016 file holders in new blocks B6 and A2",
   developmentCharges: "Rs 13 lakh (5 Marla), Rs 18 lakh (10 Marla), Rs 32 lakh (1 Kanal) — DHA FAQ, Oct 2026",
   zameenAverage:
     "Zameen.com average asking price, Aug 2026: 5 Marla plot PKR 41.6 lakh; 10 Marla plot PKR 77.2 lakh",
-  checkedOn: "3 December 2026",
+  checkedOn: "7 December 2026",
   sources: [
-    { name: "emanholdings.pk — DHA Gujranwala daily plot rates board (updated 3 Dec 2026)", url: "https://emanholdings.pk/dha-gujranwala/plot-rates-2026" },
+    { name: "Sector rates supplied by the owner (7 December 2026)", url: "https://docs.google.com/spreadsheets/d/1UNGhN2PTgzCJayK6jAZtzALcGop-pIfgC1jM74dxXAg/edit" },
     { name: "DHA Gujranwala official site (dhagwa.com)", url: "https://www.dhagwa.com/" },
     { name: "Zameen.com average asking prices via which.pk", url: "https://which.pk/property/gujranwala/dha-gujranwala/" },
   ]
@@ -177,7 +166,7 @@ export const dhaListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "The dearest 5 Marla sector — prime location in DHA Gujranwala.",
     description:
-      "A 5 Marla residential plot in Sector A, DHA Gujranwala. Indicative asking range PKR 45–60 lakh (checked 3 Dec 2026) — confirm the live rate with the office before paying anything.",
+      "A 5 Marla residential plot in Sector A, DHA Gujranwala. Indicative asking range PKR 45–55 lakh (checked 7 Dec 2026) — confirm the live rate with the office before paying anything.",
     amenities: ["Gated DHA community", "Wide roads", "Parks nearby", "Near Main GT Road"],
   },
   {
@@ -189,7 +178,7 @@ export const dhaListings: Project[] = [
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
-    priceFrom: 2700000,
+    priceFrom: 2300000,
     currency: "PKR",
     configuration: "5 Marla Residential Plot",
     beds: "—",
@@ -200,7 +189,7 @@ export const dhaListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "Cheapest located 5 Marla plot in DHA Gujranwala.",
     description:
-      "A 5 Marla residential plot in Sector K, DHA Gujranwala — the cheapest entry for a located plot. Indicative asking range PKR 27–38 lakh (checked 3 Dec 2026).",
+      "A 5 Marla residential plot in Sector K, DHA Gujranwala — the cheapest entry for a located plot. Indicative asking range PKR 23–35 lakh (checked 7 Dec 2026).",
     amenities: ["Gated DHA community", "Construction ready", "Parks nearby", "Near Main GT Road"],
   },
   {
@@ -212,7 +201,7 @@ export const dhaListings: Project[] = [
     developer: "DHA Gujranwala",
     type: "Plot",
     purpose: "buy",
-    priceFrom: 8800000,
+    priceFrom: 9500000,
     currency: "PKR",
     configuration: "10 Marla Residential Plot",
     beds: "—",
@@ -223,8 +212,8 @@ export const dhaListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "Possession sector — build your house now.",
     description:
-      "A 10 Marla residential plot in Sector C, DHA Gujranwala, where possession is live. Indicative asking range PKR 88 lakh–1.05 crore (checked 3 Dec 2026).",
-    amenities: ["Possession live", "Gated DHA community", "Wide roads", "Near commercial area"],
+      "A 10 Marla residential plot in Sector C, DHA Gujranwala. Indicative asking range PKR 95 lakh–1.05 crore (checked 7 Dec 2026).",
+    amenities: ["Gated DHA community", "Wide roads", "Near commercial area"],
   },
   {
     slug: "dha-gujranwala-10-marla-plot-sector-q",
@@ -246,7 +235,7 @@ export const dhaListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "Lowest entry for a located 10 Marla plot.",
     description:
-      "A 10 Marla residential plot in Sector Q, DHA Gujranwala. Indicative asking range PKR 42–55 lakh (checked 3 Dec 2026) — the lowest entry for a located 10 Marla plot.",
+      "A 10 Marla residential plot in Sector Q, DHA Gujranwala. Indicative asking range PKR 35–90 lakh (checked 7 Dec 2026) — the lowest entry for a located 10 Marla plot.",
     amenities: ["Gated DHA community", "Wide roads", "Parks nearby", "Near Main GT Road"],
   },
   {
@@ -269,8 +258,8 @@ export const dhaListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "Possession sector — a full Kanal in settled Sector G.",
     description:
-      "A 1 Kanal residential plot in Sector G, DHA Gujranwala, where possession is live. Indicative asking range PKR 1.05–1.22 crore (checked 3 Dec 2026).",
-    amenities: ["Possession live", "Gated DHA community", "Wide roads", "Near park and hospital"],
+      "A 1 Kanal residential plot in Sector G, DHA Gujranwala. Indicative asking range PKR 1.05–1.35 crore (checked 7 Dec 2026).",
+    amenities: ["Gated DHA community", "Wide roads", "Near park and hospital"],
   },
   {
     slug: "dha-gujranwala-1-kanal-plot-executive-block",
@@ -292,8 +281,8 @@ export const dhaListings: Project[] = [
     paymentPlan: "Full payment",
     tagline: "Premium Executive Block living in DHA Gujranwala.",
     description:
-      "A 1 Kanal residential plot in the Executive Block, DHA Gujranwala. Indicative asking range PKR 2.75–3.25 crore (checked 3 Dec 2026) — the premium end of the scheme.",
-    amenities: ["Possession live", "Premium block", "Wide boulevards", "Gated DHA community"],
+      "A 1 Kanal residential plot in the Executive Block, DHA Gujranwala. Indicative asking range PKR 2.5–3 crore (checked 7 Dec 2026) — the premium end of the scheme.",
+    amenities: ["Premium block", "Wide boulevards", "Gated DHA community"],
   },
   {
     slug: "dha-gujranwala-10-marla-house-sector-g",
@@ -314,60 +303,14 @@ export const dhaListings: Project[] = [
     handover: "Ready to move",
     paymentPlan: "Full payment / bank finance available",
     image: img("photo-1580587771525-78b9dba3b914"),
-    tagline: "A ready 5-bed house in possession Sector G.",
+    tagline: "A ready 5-bed house in Sector G.",
     description:
       "A ready 10 Marla house in Sector G, DHA Gujranwala — 5 bedrooms, 6 baths, 2 kitchens, in a settled block near the park and hospital. Indicative asking range PKR 3.7–4.2 crore (checked 3 Dec 2026).",
     amenities: ["Ready to move", "5 bedrooms", "2 kitchens", "Near park and hospital"],
   },
-  {
-    slug: "dha-gujranwala-5-marla-file",
-    name: "5 Marla Residential File — DHA Gujranwala",
-    location: "DHA Gujranwala",
-    city: "Gujranwala",
-    country: "Pakistan",
-    developer: "DHA Gujranwala",
-    type: "Plot",
-    purpose: "buy",
-    priceFrom: 1650000,
-    currency: "PKR",
-    configuration: "5 Marla Residential File (unallocated)",
-    beds: "—",
-    baths: 0,
-    area: "5 Marla",
-    status: "For Sale",
-    handover: "Ballot / allocation pending",
-    paymentPlan: "Full payment",
-    tagline: "The cheapest way into any DHA scheme in Punjab.",
-    description:
-      "A 5 Marla residential file in DHA Gujranwala (unallocated). Indicative range PKR 16.5–17 lakh (checked 3 Dec 2026). A file is not a located plot — verify allocation, dues and transfer status with DHA before paying token money.",
-    amenities: ["Lowest entry point", "Full paid file", "Ballot eligible", "Transferable"],
-  },
-  {
-    slug: "dha-gujranwala-1-kanal-file",
-    name: "1 Kanal Residential File — DHA Gujranwala",
-    location: "DHA Gujranwala",
-    city: "Gujranwala",
-    country: "Pakistan",
-    developer: "DHA Gujranwala",
-    type: "Plot",
-    purpose: "buy",
-    priceFrom: 5400000,
-    currency: "PKR",
-    configuration: "1 Kanal Residential File (unallocated)",
-    beds: "—",
-    baths: 0,
-    area: "1 Kanal",
-    status: "For Sale",
-    handover: "Ballot / allocation pending",
-    paymentPlan: "Full payment",
-    tagline: "A full Kanal file at the lowest entry price.",
-    description:
-      "A 1 Kanal residential file in DHA Gujranwala (unallocated). Indicative range PKR 54–55 lakh (checked 3 Dec 2026). A file is not a located plot — verify allocation, dues and transfer status with DHA before paying token money.",
-    amenities: ["Lowest entry point", "Full paid file", "Ballot eligible", "Transferable"],
-  },
 ];
 
-/** Every listing on the site — DHA Gujranwala (9) + the other 6 Gujranwala areas (1 each). Gujranwala only. */
+/** Every listing on the site — DHA Gujranwala (7) + the other 6 Gujranwala areas (1 each). Gujranwala only. */
 import { areaListings } from "./gujranwala-areas";
 export const allListings: Project[] = [...dhaListings, ...(areaListings as Project[])];
 

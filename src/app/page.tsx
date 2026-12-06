@@ -67,8 +67,7 @@ export default async function Home() {
             <p className="text-sm font-bold uppercase tracking-widest text-red-300">DHA Gujranwala · Main GT Road</p>
             <h2 className="mt-2 text-2xl font-extrabold">DHA Gujranwala plots, files &amp; houses — live price guide</h2>
             <p className="mt-2 max-w-xl text-slate-300">
-              5 Marla files from PKR 16.5 lakh · located 5 Marla plots from PKR 27 lakh · possession live in
-              Sectors C &amp; G. Prices by sector, checked {checkedOn}.
+              Located 5 Marla plots from PKR 23 lakh · prices by sector, checked {checkedOn}.
             </p>
           </div>
           <Link href="/dha-gujranwala" className="shrink-0 rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">

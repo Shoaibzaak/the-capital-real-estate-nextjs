@@ -43,22 +43,22 @@ interface SectorPin {
 const PINS: SectorPin[] = [
   { key: "office", label: "Our Office — The Capital Real Estate", short: "★", lat: 32.2802, lon: 74.1405, status: "office", blurb: agency.address },
   { key: "dha-office", label: "DHA Office", short: "DHA", lat: 32.29, lon: 74.13, status: "unknown", blurb: "DHA Gujranwala Head Office, Main Boulevard" },
-  { key: "a", label: "Sector A", short: "A", lat: 32.2945, lon: 74.135, status: "non-possession", match: "Sector A" },
-  { key: "b", label: "Sector B", short: "B", lat: 32.2745, lon: 74.145, status: "non-possession", match: "Sector B" },
-  { key: "c", label: "Sector C", short: "C", lat: 32.294, lon: 74.12, status: "possession", match: "Sector C" },
-  { key: "d", label: "Sector D", short: "D", lat: 32.286, lon: 74.128, status: "non-possession", match: "Sector D" },
+  { key: "a", label: "Sector A", short: "A", lat: 32.2945, lon: 74.135, status: "unknown", match: "Sector A" },
+  { key: "b", label: "Sector B", short: "B", lat: 32.2745, lon: 74.145, status: "unknown", match: "Sector B" },
+  { key: "c", label: "Sector C", short: "C", lat: 32.294, lon: 74.12, status: "unknown", match: "Sector C" },
+  { key: "d", label: "Sector D", short: "D", lat: 32.286, lon: 74.128, status: "unknown", match: "Sector D" },
   { key: "e", label: "Sector E", short: "E", lat: 32.282, lon: 74.138, status: "unknown", match: "Sector E" },
-  { key: "g", label: "Sector G", short: "G", lat: 32.293, lon: 74.108, status: "possession", match: "Sector G" },
+  { key: "g", label: "Sector G", short: "G", lat: 32.293, lon: 74.108, status: "unknown", match: "Sector G" },
   { key: "h", label: "Sector H", short: "H", lat: 32.288, lon: 74.118, status: "unknown" },
-  { key: "j", label: "Sector J", short: "J", lat: 32.284, lon: 74.148, status: "unknown" },
-  { key: "k", label: "Sector K", short: "K", lat: 32.293, lon: 74.095, status: "ready", match: "Sector K" },
-  { key: "l", label: "Sector L", short: "L", lat: 32.284, lon: 74.098, status: "ready", match: "Sector L" },
-  { key: "m", label: "Sector M", short: "M", lat: 32.273, lon: 74.13, status: "unknown" },
-  { key: "q", label: "Sector Q", short: "Q", lat: 32.273, lon: 74.1, status: "non-possession", match: "Sector Q" },
-  { key: "exec", label: "Executive Block", short: "EX", lat: 32.283, lon: 74.133, status: "possession", match: "Executive Block" },
+  { key: "j", label: "Sector J", short: "J", lat: 32.284, lon: 74.148, status: "unknown", match: "Sector J" },
+  { key: "k", label: "Sector K", short: "K", lat: 32.293, lon: 74.095, status: "unknown", match: "Sector K" },
+  { key: "l", label: "Sector L", short: "L", lat: 32.284, lon: 74.098, status: "unknown", match: "Sector L" },
+  { key: "m", label: "Sector M", short: "M", lat: 32.273, lon: 74.13, status: "unknown", match: "Sector M" },
+  { key: "q", label: "Sector Q", short: "Q", lat: 32.273, lon: 74.1, status: "unknown", match: "Sector Q" },
+  { key: "exec", label: "Executive Block", short: "EX", lat: 32.283, lon: 74.133, status: "unknown", match: "Executive Block" },
   { key: "rachna", label: "Rachna Villas", short: "RV", lat: 32.296, lon: 74.14, status: "unknown", blurb: "Gated villa community near Sector A" },
   { key: "ary", label: "ARY Laguna", short: "AL", lat: 32.27, lon: 74.096, status: "unknown", blurb: "Residential enclave near Sector Q" },
-  { key: "cz2", label: "Commercial Zone 2", short: "CZ2", lat: 32.2785, lon: 74.1435, status: "unknown", blurb: "Commercial plots on Main Boulevard — our office is here" },
+  { key: "cz2", label: "Commercial Zone 2", short: "CZ2", lat: 32.2785, lon: 74.1435, status: "unknown", match: "Commercial Zone 2", blurb: "Commercial plots on Main Boulevard — our office is here" },
 ];
 
 function popupHtml(pin: SectorPin, dhaSectors: DhaSector[], checkedOn: string): string {
@@ -67,8 +67,7 @@ function popupHtml(pin: SectorPin, dhaSectors: DhaSector[], checkedOn: string): 
   if (pin.key === "office") {
     body = `<p style="margin:4px 0 0">${agency.address}</p><p style="margin:4px 0 0"><strong>WhatsApp:</strong> ${agency.phoneDisplay}</p>`;
   } else if (rows.length > 0) {
-    const status = rows[0].status;
-    body = `<p style="margin:4px 0 0"><strong>Status:</strong> ${status}</p>` +
+    body =
       rows.map((r) => `<p style="margin:4px 0 0"><strong>${r.sector}:</strong> ${r.sizes} — ${r.priceNote}</p>`).join("");
   } else {
     body = `<p style="margin:4px 0 0">Ask the office for the live rate.</p>`;
@@ -82,7 +81,7 @@ function popupHtml(pin: SectorPin, dhaSectors: DhaSector[], checkedOn: string): 
 export default function DhaLeafletMap({
   compact = false,
   sectors,
-  checkedOn = "3 Dec 2026",
+  checkedOn = "7 Dec 2026",
 }: {
   compact?: boolean;
   /** Sector prices — from the Google Sheet when the page passes them, otherwise the code data. */
@@ -154,15 +153,12 @@ export default function DhaLeafletMap({
       />
       {/* Legend */}
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
-        <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR.possession }} /> Possession live</span>
-        <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR.ready }} /> Construction ready</span>
-        <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR["non-possession"] }} /> Non-possession</span>
         <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR.office }} /> Our office</span>
         <span className="flex items-center gap-1.5"><span className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: STATUS_COLOR.unknown }} /> Ask the office</span>
       </div>
       <p className="mt-2 text-sm text-slate-500">
         Interactive map powered by Leaflet with OpenStreetMap streets and Esri satellite imagery.
-        Tap a marker to see that sector&apos;s plot sizes, status and indicative prices. Sector
+        Tap a marker to see that sector&apos;s plot sizes and indicative prices. Sector
         markers are approximate — confirm the exact plot location with our office before visiting.
       </p>
     </div>

@@ -11,7 +11,7 @@ export const revalidate = 3600; // Re-check the Google Sheet rate sheet every ho
 export const metadata: Metadata = {
   title: "DHA Gujranwala Plots, Files & Houses | The Capital Real Estate",
   description:
-    "DHA Gujranwala plots, files and houses — indicative prices by sector (A1, A2, B1, B4, B5, C1–C6, D1, G, K, L, Q, Executive Block), possession status and development charges. Commercial Zone 2, South Plaza, No. 16, Third Floor, DHA Gujranwala.",
+    "DHA Gujranwala plots, files and houses — indicative prices by sector (A, B, C, D, E, G, J, K, L, M, Q, Executive Block and commercial zones) and development charges. Commercial Zone 2, South Plaza, No. 16, Third Floor, DHA Gujranwala.",
 };
 
 export default async function DhaGujranwalaPage() {
@@ -25,32 +25,28 @@ export default async function DhaGujranwalaPage() {
       <p className="mt-3 max-w-3xl text-slate-600">
         DHA Gujranwala is the Defence Housing Authority scheme on Main GT Road, Gujranwala — about 11,000 kanal,
         Phase 1, Sectors A to Q. Our office is right here in the scheme: {agency.address}. Below is the public
-        market picture as of {checkedOn}, so you can see what a file, a located plot and a ready house
-        actually cost before you call us.
+        market picture as of {checkedOn}, so you can see what a located plot actually costs before you call us.
       </p>
 
       <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-        <strong>Indicative prices — checked {checkedOn}.</strong> These are asking ranges from public
-        market guides, not live quotes and not official DHA prices. Rates move daily and depend on the exact sector,
-        block, possession status, corner/park-facing position and dues. Confirm the live rate with our office before
+        <strong>Indicative prices — checked {checkedOn}.</strong> These are asking ranges from our rate sheet,
+        not live quotes and not official DHA prices. Rates move daily and depend on the exact sector,
+        block, corner/park-facing position and dues. Confirm the live rate with our office before
         paying anything — email{" "}
         <a className="font-bold underline" href={`mailto:${agency.email}`}>{agency.email}</a> or visit us at{" "}
         {agency.address}.
+        {source === "sheet" ? (
+          <> Prices updated from our rate sheet — last checked {checkedOn}.</>
+        ) : (
+          <> Prices from our code fallback — the rate sheet could not be read.</>
+        )}
       </div>
 
       {/* Key facts */}
-      <div className="mt-8 grid gap-4 md:grid-cols-4">
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
         <div className="rounded-xl bg-slate-900 p-5 text-white">
-          <p className="text-2xl font-black text-red-400">PKR 16.5 lakh</p>
-          <p className="mt-1 text-sm text-slate-300">from — 5 Marla residential file, the cheapest way into a DHA scheme in Punjab</p>
-        </div>
-        <div className="rounded-xl bg-slate-900 p-5 text-white">
-          <p className="text-2xl font-black text-red-400">PKR 27 lakh</p>
+          <p className="text-2xl font-black text-red-400">PKR 23 lakh</p>
           <p className="mt-1 text-sm text-slate-300">from — a located 5 Marla plot (Sector K), the cheapest located plot</p>
-        </div>
-        <div className="rounded-xl bg-slate-900 p-5 text-white">
-          <p className="text-2xl font-black text-red-400">C &amp; G</p>
-          <p className="mt-1 text-sm text-slate-300">possession live — Sectors K and L are construction-ready</p>
         </div>
         <div className="rounded-xl bg-slate-900 p-5 text-white">
           <p className="text-2xl font-black text-red-400">A to Q</p>
@@ -64,7 +60,6 @@ export default async function DhaGujranwalaPage() {
         <ul className="mt-4 space-y-2 text-slate-600">
           <li><strong className="text-slate-900">Location:</strong> {dhaFacts.location}.</li>
           <li><strong className="text-slate-900">Size:</strong> {dhaFacts.size}.</li>
-          <li><strong className="text-slate-900">Possession:</strong> {dhaFacts.possession}.</li>
           <li><strong className="text-slate-900">Ballots:</strong> {dhaFacts.ballots}.</li>
           <li><strong className="text-slate-900">Development charges:</strong> {dhaFacts.developmentCharges}.</li>
           <li><strong className="text-slate-900">Market trend:</strong> {dhaFacts.zameenAverage}.</li>
@@ -76,14 +71,12 @@ export default async function DhaGujranwalaPage() {
         </p>
       </section>
 
-      {/* Price guide */}
+      {/* Price guide — shown only when the rate sheet has guide rows */}
+      {dhaPriceGuide.length > 0 && (
       <section className="mt-12">
         <h2 className="text-2xl font-extrabold text-slate-900">Indicative price guide — DHA Gujranwala</h2>
         <p className="mt-2 text-sm text-slate-500">
-          Asking ranges from public market guides, checked {checkedOn}. Not official DHA prices.
-          {source === "sheet" && (
-            <> Prices updated from our rate sheet — last checked {checkedOn}.</>
-          )}
+          Asking ranges from our rate sheet, checked {checkedOn}. Not official DHA prices.
         </p>
         <div className="mt-4 overflow-x-auto rounded-xl border">
           <table className="w-full min-w-[640px] text-left text-sm">
@@ -110,18 +103,16 @@ export default async function DhaGujranwalaPage() {
           </table>
         </div>
       </section>
+      )}
 
       {/* Sectors */}
       <section className="mt-12">
         <h2 className="text-2xl font-extrabold text-slate-900">Prices by sector</h2>
-        <p className="mt-2 text-sm text-slate-500">The sector decides the price. P = possession, NP = non-possession.</p>
+        <p className="mt-2 text-sm text-slate-500">The sector decides the price.</p>
         <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {dhaSectors.map((s) => (
             <div key={s.sector} className="rounded-xl border p-5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold text-slate-900">{s.sector}</h3>
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">{s.status}</span>
-              </div>
+              <h3 className="text-lg font-bold text-slate-900">{s.sector}</h3>
               <p className="mt-1 text-sm text-slate-500">{s.sizes}</p>
               <p className="mt-2 text-sm font-semibold text-slate-800">{s.priceNote}</p>
             </div>
@@ -181,8 +172,8 @@ export default async function DhaGujranwalaPage() {
           </Link>
         </div>
         <p className="mx-auto mt-6 max-w-2xl text-left text-xs text-red-100">
-          Sources: {dhaFacts.sources.map((s) => s.name).join(" · ")}. Prices checked {checkedOn} from those
-          public guides; Zameen.com averages via which.pk. No listing text or photo was copied from those sites.
+          Sources: {dhaFacts.sources.map((s) => s.name).join(" · ")}. Prices checked {checkedOn};
+          Zameen.com averages via which.pk. No listing text or photo was copied from those sites.
         </p>
       </section>
     </div>

@@ -25,8 +25,8 @@ export default function GujranwalaAreasPage() {
 
       <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
         <strong>Indicative prices — checked {CHECKED_ON}.</strong> These are asking ranges from
-        public market guides, not live quotes and not official society prices. Rates move daily
-        and depend on the exact block, possession status, corner/park-facing position and dues.
+        our rate sheet, not live quotes and not official society prices. Rates move daily
+        and depend on the exact block, corner/park-facing position and dues.
         Confirm the live rate with our office before paying anything — email{" "}
         <a className="font-bold underline" href={`mailto:${agency.email}`}>{agency.email}</a>.
       </div>

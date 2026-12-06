@@ -14,8 +14,8 @@
  *   sector | block | size | price_min_lakh | price_max_lakh | status | last_checked
  *   - Rows with sector = "Guide" build the price-guide table; `block` is the
  *     category (e.g. "Residential file (unallocated)", "Located residential plot").
- *   - Every other row is one sector + size (e.g. "Sector A1", "A1", "5 Marla",
- *     45, 56, "Non-possession"). Rows are grouped by sector for the cards.
+ *   - Every other row is one sector + size (e.g. "Sector A", "A", "5 Marla",
+ *     45, 55, "", "2026-12-07"). Rows are grouped by sector for the cards.
  *   - price_min_lakh / price_max_lakh may be empty (no live rate yet) — the
  *     size is still listed, but no range is shown for it ("Ask the office").
  *   - last_checked is YYYY-MM-DD; the newest date in the Sheet is shown as
@@ -172,7 +172,7 @@ function parseSheet(csvText: string): DhaPrices | null {
     }
   }
 
-  if (guide.length === 0 || sectorOrder.length === 0) return null;
+  if (sectorOrder.length === 0) return null;
 
   const sectors: DhaSector[] = sectorOrder.map((sector) => {
     const e = sectorMap.get(sector)!;

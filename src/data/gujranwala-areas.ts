@@ -52,7 +52,7 @@ export interface GujranwalaArea {
   image?: string;
 }
 
-export const CHECKED_ON = "3 December 2026";
+export const CHECKED_ON = "7 December 2026";
 
 export const gujranwalaAreas: GujranwalaArea[] = [
   {
@@ -62,14 +62,15 @@ export const gujranwalaAreas: GujranwalaArea[] = [
     location: "Main GT Road, Gujranwala",
     status: "DHA scheme · Sectors A–Q",
     description:
-      "The Defence Housing Authority scheme on Main GT Road — about 11,000 kanal, Phase 1, Sectors A to Q. Possession is live in Sectors C and G, and Sectors K and L are construction-ready. It is the premium, gated option in the city and the home of our office. Full price guide, sector table and listings are on the dedicated DHA page.",
+      "The Defence Housing Authority scheme on Main GT Road — about 11,000 kanal, Phase 1, Sectors A to Q. It is the premium, gated option in the city and the home of our office. Full price guide, sector table and listings are on the dedicated DHA page.",
     sizes: "5, 8, 10 Marla · 1, 2 Kanal",
-    highlights: ["Gated DHA community", "Possession live in Sectors C & G", "Main GT Road frontage", "Our office is inside DHA"],
+    highlights: ["Gated DHA community", "Sector-wise prices on the DHA page", "Main GT Road frontage", "Our office is inside DHA"],
     priceGuide: [
-      { size: "5 Marla", category: "Residential file", lowLakh: 16.5, highLakh: 17, note: "Cheapest way into any DHA scheme in Punjab" },
-      { size: "5 Marla", category: "Located plot", lowLakh: 27, highLakh: 60, note: "Sector K cheapest, Sector A dearest" },
-      { size: "10 Marla", category: "Located plot", lowLakh: 42, highLakh: 105, note: "Sector Q cheapest, Sector C6 dearest" },
-      { size: "1 Kanal", category: "Located plot", lowLakh: 64, highLakh: 325, note: "Executive Block 2.75–3.25 crore" },
+      { size: "5 Marla", category: "Located plot", lowLakh: 23, highLakh: 55, note: "Sector K cheapest, Sector A dearest" },
+      { size: "10 Marla", category: "Located plot", lowLakh: 35, highLakh: 125, note: "Sector Q cheapest, Sector G dearest" },
+      { size: "1 Kanal", category: "Located plot", lowLakh: 50, highLakh: 300, note: "Sector Q cheapest, Executive Block dearest" },
+      { size: "2 Kanal", category: "Located plot", lowLakh: 150, highLakh: 450, note: "Sector J cheapest, Executive Block dearest" },
+      { size: "4 Marla", category: "Commercial plot", lowLakh: 225, highLakh: 350, note: "Commercial Zones 1–3" },
     ],
   },
   {
