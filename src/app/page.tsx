@@ -79,7 +79,7 @@ export default async function Home() {
       </section>
 
       {/* DHA Gujranwala map — schematic sector map + Google Maps */}
-      <section className="mx-auto max-w-7xl px-4 pb-4 pt-6">
+      <section id="map" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-4 pt-6">
         <p className="text-sm font-bold uppercase tracking-widest text-brand-600">DHA Gujranwala · Main GT Road</p>
         <h2 className="mt-2 text-2xl font-extrabold text-slate-900 md:text-3xl">
           DHA Gujranwala map — which plots are in which sector

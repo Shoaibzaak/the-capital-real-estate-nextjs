@@ -10,7 +10,7 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/dha-plots-files", label: "DHA Plots & Files" },
   { href: "/dha-sectors", label: "DHA Sectors" },
-  { href: "/dha-gujranwala", label: "DHA Gujranwala" },
+  { href: "/#map", label: "Map" },
   { href: "/gujranwala-areas", label: "Gujranwala Areas" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About Us" },
