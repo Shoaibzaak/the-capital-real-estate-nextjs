@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { answerQuestion, QUICK_QUESTIONS } from "@/lib/assistant";
+import { answerQuestion, QUICK_QUESTIONS, type PriceData } from "@/lib/assistant";
 import { agency } from "@/data/projects";
 
 interface Msg {
@@ -15,12 +15,12 @@ interface Msg {
  * No API call, no API key, no cost. The /api/chat route is only a stub
  * for a future LLM upgrade — this widget does not call it.
  */
-export default function AiAssistant() {
+export default function AiAssistant({ priceData }: { priceData?: PriceData }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([
     {
       role: "assistant",
-      text: "Hello! I'm the Capital Real Estate assistant — free to use, right here on the site. Ask me about prices in any Gujranwala society, DHA plots and files, Ajwa City, our team, or our office and hours.",
+      text: "Hello! I'm the Capital Real Estate assistant — free to use, right here on the site. Ask me any DHA sector and size price (for example \"5 Marla in Sector A\" or \"1 Kanal in Executive Block\") — I answer from our DHA rate sheet — or ask about any Gujranwala society, our team, or our office and hours.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -29,7 +29,7 @@ export default function AiAssistant() {
   function ask(text: string) {
     const q = text.trim();
     if (!q) return;
-    setMessages((m) => [...m, { role: "user", text: q }, { role: "assistant", text: answerQuestion(q) }]);
+    setMessages((m) => [...m, { role: "user", text: q }, { role: "assistant", text: answerQuestion(q, priceData) }]);
     setInput("");
     setTimeout(() => endRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
   }
@@ -41,7 +41,7 @@ export default function AiAssistant() {
           <div className="bg-slate-900 px-4 py-3 text-white">
             <p className="font-bold">Capital Real Estate Assistant</p>
             <p className="text-xs text-slate-300">
-              Free assistant · answers from our listings · {agency.hours}
+              Free assistant · answers from our DHA rate sheet · {agency.hours}
             </p>
           </div>
           <div className="flex-1 space-y-3 overflow-y-auto p-4 text-sm">

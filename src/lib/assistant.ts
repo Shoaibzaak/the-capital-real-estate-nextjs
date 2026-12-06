@@ -1,11 +1,14 @@
 /**
  * FREE AI CHAT ASSISTANT — client-side knowledge base, no API, no key, no cost.
  *
- * This file is the whole "brain". It answers ONLY from the site's own static
- * data (src/data/projects.ts + src/data/gujranwala-areas.ts): listings,
- * Gujranwala areas, DHA sectors, services, office, team and hours.
- * It never invents a price, a phone number or a listing that is not in the
- * data. When it does not know, it says so and points to the office email.
+ * This file is the whole "brain". It answers ONLY from the site's own data:
+ * listings, Gujranwala areas, DHA sectors and prices, services, office,
+ * team and hours. The DHA price data comes from the DHA Sector Pricing
+ * Ranges Google Sheet (src/lib/prices.ts) when the page passes it in — see
+ * `PriceData` below — and falls back to the prices baked into
+ * src/data/projects.ts, which are kept in sync with the Sheet. It never
+ * invents a price, a phone number or a listing that is not in the data.
+ * When it does not know, it says so and points to the office email.
  *
  * The site is Gujranwala-only: DHA Gujranwala, DC Colony, Garden Town,
  * GEPCO Town, Ajwa City, Royal Palm City and Citi Housing.
@@ -18,12 +21,12 @@
  *   3. Keep answerQuestion() as the offline fallback when the API is down.
  */
 
-import { agency, allListings, dhaPriceGuide, dhaSectors, formatLakh, formatPrice, services, team } from "@/data/projects";
+import { agency, allListings, dhaFacts, dhaSectors, formatLakh, formatPrice, services, team, type DhaSector } from "@/data/projects";
 import { CHECKED_ON, gujranwalaAreas } from "@/data/gujranwala-areas";
 
 export const QUICK_QUESTIONS = [
-  "What is the price of a 5 Marla plot in DHA Gujranwala?",
-  "Which Gujranwala society is cheapest?",
+  "What is the price of a 5 Marla plot in Sector A?",
+  "Which sector is cheapest for 5 Marla?",
   "Tell me about Ajwa City Gujranwala",
   "Where is your office and what are your hours?",
 ];
@@ -49,9 +52,85 @@ function teamAnswer(): string {
     .join("\n")}\n\nOffice: ${agency.address}\nOffice phone / WhatsApp: ${agency.phoneDisplay}\nEmail: ${agency.email}\nHours: ${agency.hours}`;
 }
 
-export function answerQuestion(raw: string): string {
+/** Live DHA price data — passed in by the page (from the Google Sheet); falls back to the code data. */
+export interface PriceData {
+  /** Every DHA sector in the Sheet. */
+  sectors: DhaSector[];
+  /** Display date, e.g. "7 December 2026". */
+  checkedOn: string;
+}
+
+const FALLBACK_DATA: PriceData = { sectors: dhaSectors, checkedOn: dhaFacts.checkedOn };
+
+/** "5 marla" / "10 Marla" / "1 kanal" / "2 Kanal" / "4 Marla" / "8 Marla" → "5 Marla" etc. */
+function parseSize(q: string): string | null {
+  const m = q.match(/(\d+)\s*(marla|kanal)/);
+  if (!m) return null;
+  const unit = m[2] === "marla" ? "Marla" : "Kanal";
+  return `${m[1]} ${unit}`;
+}
+
+/** Sector names the visitor might type — mapped to the Sheet's sector names. */
+const SECTOR_ALIASES: [RegExp, string][] = [
+  [/\bcz\s*-?\s*1\b/, "Commercial Zone 1"],
+  [/\bcz\s*-?\s*2\b/, "Commercial Zone 2"],
+  [/\bcz\s*-?\s*3\b/, "Commercial Zone 3"],
+  [/commercial zone 1/, "Commercial Zone 1"],
+  [/commercial zone 2/, "Commercial Zone 2"],
+  [/commercial zone 3/, "Commercial Zone 3"],
+  [/executive block/, "Executive Block"],
+  [/rachna/, "Rachna Villas"],
+  [/sector\s+([a-z])\b/, ""],
+];
+function parseSector(q: string): string | null {
+  for (const [re, name] of SECTOR_ALIASES) {
+    const m = q.match(re);
+    if (!m) continue;
+    if (name) return name;
+    const letter = m[1].toUpperCase();
+    return `Sector ${letter}`;
+  }
+  return null;
+}
+
+/** "5 Marla PKR 45–55 lakh" — the range for one size inside a sector's priceNote. */
+function rangeForSector(sector: DhaSector, size: string): string | null {
+  const part = sector.priceNote
+    .split("·")
+    .map((x) => x.trim())
+    .find((x) => x.toLowerCase().startsWith(size.toLowerCase()));
+  return part ?? null;
+}
+
+/** One size across a list of sectors: "• Sector A — 5 Marla PKR 45–55 lakh". */
+function sizeAcrossSectors(sectors: DhaSector[], size: string): string[] {
+  const lines: string[] = [];
+  for (const s of sectors) {
+    const r = rangeForSector(s, size);
+    if (r) lines.push(`• ${s.sector} — ${r}`);
+  }
+  return lines;
+}
+
+/** Cheapest range for a size across sectors, as "Sector K — 5 Marla PKR 23–35 lakh". */
+function cheapestForSize(sectors: DhaSector[], size: string): string | null {
+  let best: { n: number; line: string } | null = null;
+  for (const s of sectors) {
+    const r = rangeForSector(s, size);
+    if (!r) continue;
+    const m = r.match(/PKR\s+([\d.]+)(?:\s*–\s*[\d.]+)?\s*(lakh|crore)/);
+    if (!m) continue;
+    const n = Number(m[1]) * (m[2] === "crore" ? 100 : 1);
+    if (!best || n < best.n) best = { n, line: `${s.sector} — ${r}` };
+  }
+  return best?.line ?? null;
+}
+
+export function answerQuestion(raw: string, data?: PriceData): string {
   const q = raw.toLowerCase().trim();
-  if (!q) return "Ask me about a Gujranwala society, a DHA plot, Ajwa City, our team, or our office — or tap one of the quick questions below.";
+  const { sectors, checkedOn } = data ?? FALLBACK_DATA;
+  const disclaimer = ` (Indicative prices, checked ${checkedOn} — confirm the live rate with our office before paying anything.)`;
+  if (!q) return "Ask me about a DHA sector price, a Gujranwala society, a plot or file, our team, or our office — or tap one of the quick questions below.";
 
   // Greeting
   if (/^(hi|hello|salam|assalam|hey|aoa)\b/.test(q) || q === "hi" || q === "hello") {
@@ -76,10 +155,49 @@ export function answerQuestion(raw: string): string {
 
   // Cheapest / best / compare
   if (q.includes("cheapest") || q.includes("lowest price") || q.includes("low budget") || q.includes("affordable")) {
-    return `The cheapest entry points in Gujranwala (indicative, checked ${CHECKED_ON}):\n• DHA Gujranwala — located 5 Marla plot (Sector K) from PKR 23 lakh\n• GEPCO Town — 5 Marla plot from PKR 20 lakh\n• Ajwa City — 5 Marla plot from PKR 23 lakh (3-year instalments)\n• Citi Housing — 5 Marla plot from PKR 47 lakh\n• DC Colony — 5 Marla plot from PKR 90 lakh\nA file is NOT a located plot — always verify allocation and dues before paying. Tell me your budget and I can suggest the best fit.`;
+    const d5 = cheapestForSize(sectors, "5 Marla");
+    return `The cheapest entry points in Gujranwala (indicative, checked ${checkedOn}):\n• DHA Gujranwala — ${d5 ?? "5 Marla plot from PKR 23 lakh"}\n• GEPCO Town — 5 Marla plot from PKR 20 lakh\n• Ajwa City — 5 Marla plot from PKR 23 lakh (3-year instalments)\n• Citi Housing — 5 Marla plot from PKR 47 lakh\n• DC Colony — 5 Marla plot from PKR 90 lakh\nA file is NOT a located plot — always verify allocation and dues before paying. Tell me your budget and I can suggest the best fit.`;
   }
   if (q.includes("best") && (q.includes("invest") || q.includes("area") || q.includes("society"))) {
     return `For investment, most buyers look at DHA Gujranwala (located plots from PKR 23 lakh), Citi Housing (full NOC, Phase 1 sold out), DC Colony (settled, strong resale) and Ajwa City (new society, 3-year instalment plan). For living, DC Colony and Garden Town are the settled choices. Tell me your budget and whether you want to live there or invest, and I will narrow it down.`;
+  }
+
+  // Any price by sector + size, straight from the DHA rate sheet
+  const wantSize = parseSize(q);
+  const wantSector = parseSector(q);
+  if ((wantSize || wantSector) && (q.includes("price") || q.includes("cost") || q.includes("rate") || q.includes("how much") || q.includes("marla") || q.includes("kanal") || q.includes("sector") || q.includes("plot") || q.includes("commercial zone") || q.includes("executive block") || q.includes("rachna"))) {
+    if (wantSector && wantSize) {
+      // A sector name can match more than one row (e.g. "Commercial Zone 2"
+      // has a North and a South row) — answer with every match.
+      const rows = sectors.filter((x) => x.sector === wantSector || x.sector.startsWith(`${wantSector} `));
+      if (rows.length > 0) {
+        const lines = rows
+          .map((row) => {
+            const range = rangeForSector(row, wantSize);
+            return range ? `• ${row.sector} — ${range}` : null;
+          })
+          .filter((x): x is string => x !== null);
+        if (lines.length > 0) {
+          return `${wantSize} in ${wantSector} (indicative, checked ${checkedOn}):\n${lines.join("\n")}${disclaimer}\n\nFull guide: /dha-gujranwala — or WhatsApp ${agency.phoneDisplay} for the live rate.`;
+        }
+        return `We don't have a ${wantSize} rate listed for ${wantSector} in our rate sheet right now. WhatsApp ${agency.phoneDisplay} with the sector and size and the office will check the live rate for you.`;
+      }
+      return `I don't recognise that sector — we cover Sectors A to Q, Executive Block and Commercial Zones 1–3 in DHA Gujranwala. Tell me the sector and size (for example "10 Marla in Sector C") and I will give you the exact range.`;
+    }
+    if (wantSize && !wantSector) {
+      const lines = sizeAcrossSectors(sectors, wantSize);
+      if (lines.length > 0) {
+        return `${wantSize} plots in DHA Gujranwala (indicative, checked ${checkedOn}):\n${lines.join("\n")}${disclaimer}\n\nFull guide: /dha-gujranwala — or WhatsApp ${agency.phoneDisplay} for the live rate on a specific plot.`;
+      }
+      return `We don't have a ${wantSize} rate in our DHA rate sheet right now. WhatsApp ${agency.phoneDisplay} with the size and budget and the office will check the live rate for you.`;
+    }
+    if (wantSector && !wantSize) {
+      const row = sectors.find((x) => x.sector === wantSector) ??
+        sectors.find((x) => x.sector.startsWith(wantSector));
+      if (row) {
+        return `${row.sector} — ${row.sizes}: ${row.priceNote} (indicative, checked ${checkedOn}).${disclaimer}\n\nFull guide: /dha-gujranwala.`;
+      }
+    }
   }
 
   // Specific Gujranwala area — match by name / short name
@@ -87,30 +205,38 @@ export function answerQuestion(raw: string): string {
     const keys = [a.name.toLowerCase(), a.shortName.toLowerCase(), a.slug.replace(/-/g, " ")];
     if (keys.some((k) => q.includes(k))) return areaAnswer(a);
   }
-  // "5 marla in dha" style price questions
+
+  // DHA sectors list
+  if (q.includes("sector")) {
+    return `DHA Gujranwala sectors (checked ${checkedOn}):\n` +
+      sectors.map((s) => `• ${s.sector} — ${s.sizes}: ${s.priceNote}`).join("\n") +
+      `${disclaimer}\n\nFull guide: /dha-gujranwala`;
+  }
+
+  // DHA intro / DHA price by size only
   if (q.includes("dha")) {
-    const size = q.includes("1 kanal") ? "1 Kanal" : q.includes("10 marla") ? "10 Marla" : q.includes("5 marla") ? "5 Marla" : q.includes("2 kanal") ? "2 Kanal" : q.includes("4 marla") ? "4 Marla" : "";
+    const size = parseSize(q);
     if (size) {
-      const rows = dhaPriceGuide.filter((r) => r.size === size);
-      if (rows.length) {
-        return `DHA Gujranwala — ${size} (indicative, checked ${CHECKED_ON}):\n` +
-          rows.map((r) => `• ${r.category}: ${formatLakh(r.lowLakh)} – ${formatLakh(r.highLakh)} — ${r.note}`).join("\n") +
-          `${DISCLAIMER}\n\nFull sector table: /dha-gujranwala`;
+      const lines = sizeAcrossSectors(sectors, size);
+      if (lines.length > 0) {
+        return `DHA Gujranwala — ${size} (indicative, checked ${checkedOn}):\n` +
+          lines.join("\n") +
+          `${disclaimer}\n\nFull sector table: /dha-gujranwala`;
       }
     }
-    if (q.includes("sector")) {
-      return `DHA Gujranwala sectors (checked ${CHECKED_ON}):\n` +
-        dhaSectors.map((s) => `• ${s.sector} — ${s.sizes}: ${s.priceNote}`).join("\n") +
-        `${DISCLAIMER}\n\nFull guide: /dha-gujranwala`;
-    }
-    return `DHA Gujranwala is on Main GT Road — about 11,000 kanal, Sectors A to Q. Located 5 Marla plots from PKR 23 lakh (Sector K).${DISCLAIMER}\n\nFull price guide by sector: /dha-gujranwala — and our office is inside DHA at ${agency.address}.`;
+    return `DHA Gujranwala is on Main GT Road — about 11,000 kanal, Sectors A to Q. Located 5 Marla plots from PKR 23 lakh (Sector K).${disclaimer}\n\nFull price guide by sector: /dha-gujranwala — and our office is inside DHA at ${agency.address}.`;
   }
 
   // Generic price question for a named listing
   if (q.includes("price") || q.includes("cost") || q.includes("rate") || q.includes("how much")) {
     const hit = allListings.find((p) => q.includes(p.name.toLowerCase().split(",")[0].toLowerCase()));
     if (hit) return projectAnswer(hit.name);
-    return `Prices depend on the area and size. A few starting points (indicative, checked ${CHECKED_ON}):\n• DHA Gujranwala 5 Marla plot (Sector K) — PKR 23 lakh\n• GEPCO Town 5 Marla plot — PKR 20 lakh\n• Ajwa City 5 Marla plot — PKR 23 lakh\n• Citi Housing 5 Marla plot — PKR 47 lakh\n• DC Colony 5 Marla plot — PKR 90 lakh\nTell me the society and size (for example "10 Marla in Citi Housing") and I will give you the exact range.`;
+    const starts = [
+      cheapestForSize(sectors, "5 Marla"),
+      cheapestForSize(sectors, "10 Marla"),
+      cheapestForSize(sectors, "1 Kanal"),
+    ].filter((x): x is string => x !== null);
+    return `Prices depend on the area and size. A few starting points (indicative, checked ${checkedOn}):\n${starts.map((x) => `• ${x}`).join("\n")}\nTell me the society and size (for example "10 Marla in Citi Housing") and I will give you the exact range.`;
   }
 
   // Services
@@ -122,5 +248,5 @@ export function answerQuestion(raw: string): string {
   }
 
   // Fallback — honest, no invention
-  return `I don't have an answer for that in our listings yet — I only answer from our own property data, so I won't guess. Please email ${agency.email} with your question (include the area, size and budget if it is about a property) and our team will reply. Or try one of these: "cheapest society in Gujranwala", "5 Marla plot in DHA", "tell me about Ajwa City".`;
+  return `I don't have an answer for that in our listings yet — I only answer from our own property data, so I won't guess. You can ask me any DHA sector and size price (for example "5 Marla in Sector A" or "1 Kanal in Executive Block"). Please email ${agency.email} with your question (include the area, size and budget if it is about a property) and our team will reply. Or try one of these: "cheapest society in Gujranwala", "5 Marla plot in DHA", "tell me about Ajwa City".`;
 }

@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import AiAssistant from "@/components/AiAssistant";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { getDhaPrices } from "@/lib/prices";
 
 // Google Search Console verification — only included when the env var
 // NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION is set in Vercel. Unset = no tag.
@@ -28,15 +29,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // DHA sector prices come from the Google Sheet rate sheet when connected;
+  // the chat assistant answers from them (falls back to the code prices).
+  const { sectors, checkedOn } = await getDhaPrices();
   return (
     <html lang="en">
       <body>
         <Header />
         <main>{children}</main>
         <Footer />
-        {/* Free AI chat assistant — answers from the site's static data, no API key needed */}
-        <AiAssistant />
+        {/* Free AI chat assistant — answers from the DHA rate sheet, no API key needed */}
+        <AiAssistant priceData={{ sectors, checkedOn }} />
         {/* WhatsApp — floating bottom-left, opposite the chat assistant */}
         <WhatsAppButton />
         {/* Google Analytics 4 — renders nothing until NEXT_PUBLIC_GA_MEASUREMENT_ID is set in Vercel */}
