@@ -20,7 +20,7 @@
  */
 
 export type Purpose = "buy" | "rent";
-export type PropertyType = "Apartment" | "House" | "Plot" | "Commercial";
+export type PropertyType = "Apartment" | "House" | "Plot" | "Commercial" | "File";
 
 export interface Project {
   slug: string;
@@ -33,12 +33,16 @@ export interface Project {
   purpose: Purpose;
   /** Starting price in PKR. */
   priceFrom: number;
+  /** Top of the asking range in PKR, when the Sheet/rate gives one. */
+  priceTo?: number;
   currency: "PKR";
   /** e.g. "Studio, 1, 2 & 3 Bed" */
   configuration: string;
   beds: string;
   baths: number;
   area: string;
+  /** Area/society name, e.g. "DHA Gujranwala", "DC Colony". */
+  areaName?: string;
   status: "New Launch" | "Under Construction" | "Ready" | "For Sale" | "For Rent";
   handover: string;
   paymentPlan: string;
@@ -145,6 +149,185 @@ export const dhaFacts = {
   ]
 };
 
+export const DHA_LOCATION_MAP_URL = "https://dhagwa.com/Home/LocationMap";
+export const DHA_MASTER_PLAN_URL =
+  "https://dhagwa.com/Content/LocationMap/ProvisionalMasterPlan_updated1.pdf";
+
+export interface DhaOfficialMap {
+  name: string;
+  kind: string;
+  /** True for the sectors where The Capital currently has plots/files, plus Commercial Zone 2 (our office). */
+  capitalDeals: boolean;
+  note: string;
+  mapUrl: string;
+  mapLabel: string;
+}
+
+export const dhaOfficialMaps: DhaOfficialMap[] = [
+  // Sectors The Capital deals in — plots & files in hand
+  {
+    name: "Sector A",
+    kind: "Residential sector",
+    capitalDeals: true,
+    note: "Fronts Main GT Road, near the Northern Entrance, next to Rachna Villas and Commercial Zone 1.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20A_UPDATED_SEP%202026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector B",
+    kind: "Residential sector",
+    capitalDeals: true,
+    note: "Fronts Main GT Road on the east, bounded by Chenab Road on the south, near the Southern Entrance.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20B_UPDATED_SEP%202026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Commercial Zone 1",
+    kind: "Commercial zone",
+    capitalDeals: false,
+    note: "Commercial zone on the GT Road side, adjoining Sector A near the Northern Entrance.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/CZ-01_updated.pdf",
+    mapLabel: "Official zone map (PDF)",
+  },
+  {
+    name: "Commercial Zone 2",
+    kind: "Commercial zone",
+    capitalDeals: true,
+    note: "Commercial zone on the 200-ft Main Boulevard, by the Main Entrance from GT Road.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/CZ-02_updated.pdf",
+    mapLabel: "Official zone map (PDF)",
+  },
+  {
+    name: "Executive Block",
+    kind: "Residential block",
+    capitalDeals: true,
+    note: "Premium block on the GT Road side, adjacent to Cantt. Possession is live here.",
+    mapUrl: "https://dhagwa.com/Content/Images/executive_block_map.jpeg",
+    mapLabel: "Official block map (JPG)",
+  },
+  {
+    name: "Rachna Villas",
+    kind: "Villa community",
+    capitalDeals: false,
+    note: "Gated villa community on the GT Road side, near Sector A and the Northern Entrance. Shown on the Provisional Master Plan.",
+    mapUrl: DHA_MASTER_PLAN_URL,
+    mapLabel: "See it on the Provisional Master Plan (PDF)",
+  },
+  // All other sectors & zones — for reference only
+  {
+    name: "Sector C",
+    kind: "Residential sector",
+    capitalDeals: true,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/Sec%20C%20Updated%2008%20Jul%2026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector K & L",
+    kind: "Residential sectors",
+    capitalDeals: true,
+    note: "Residential sectors shown on DHA Gujranwala's official master plan — see their official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20K%20&%20L_Updated_30%20JUL%2026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector G",
+    kind: "Residential sector",
+    capitalDeals: true,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/Sec%20G%20Updated%20Map%2011%20Oct%2024.pdf",
+    mapLabel: "Official sector map (PDF)",
+  },
+  {
+    name: "Sector D",
+    kind: "Residential sector",
+    capitalDeals: false,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/Sector%20D.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector J",
+    kind: "Residential sector",
+    capitalDeals: false,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20J_UPDATED_SEP%202026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector Q",
+    kind: "Residential sector",
+    capitalDeals: true,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SectorQ.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector E",
+    kind: "Residential sector",
+    capitalDeals: false,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20E_UPDATED_SEP%202026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Villa Sector A",
+    kind: "Villa sector",
+    capitalDeals: false,
+    note: "Villa sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/VillaMap.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Sector M",
+    kind: "Residential sector",
+    capitalDeals: false,
+    note: "Residential sector shown on DHA Gujranwala's official master plan — see its official sector map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC-M_UPDATED_SEP-2026.jpg",
+    mapLabel: "Official sector map (JPG)",
+  },
+  {
+    name: "Commercial Zone 3",
+    kind: "Commercial zone",
+    capitalDeals: false,
+    note: "Commercial zone shown on DHA Gujranwala's official master plan — see its official zone map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/CZ-3.jpg",
+    mapLabel: "Official zone map (JPG)",
+  },
+  {
+    name: "Sector K Main Commercial",
+    kind: "Commercial area",
+    capitalDeals: false,
+    note: "Main commercial area of Sector K, shown on DHA Gujranwala's official master plan.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20K_MAIN%20COMMERCIAL.jpg",
+    mapLabel: "Official commercial map (JPG)",
+  },
+  {
+    name: "Sector L Main Commercial",
+    kind: "Commercial area",
+    capitalDeals: false,
+    note: "Main commercial area of Sector L, shown on DHA Gujranwala's official master plan.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20L_MAIN%20COMMERCIAL.jpg",
+    mapLabel: "Official commercial map (JPG)",
+  },
+  {
+    name: "Sector M Main Commercial",
+    kind: "Commercial area",
+    capitalDeals: false,
+    note: "Main commercial area of Sector M, shown on DHA Gujranwala's official master plan.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/SEC%20M_MAIN%20COMMERCIAL.jpg",
+    mapLabel: "Official commercial map (JPG)",
+  },
+  {
+    name: "Dealer's Enclave — Commercial Zone 4",
+    kind: "Commercial zone",
+    capitalDeals: false,
+    note: "Commercial zone (Dealer's Enclave) shown on DHA Gujranwala's official master plan — see its official zone map.",
+    mapUrl: "https://dhagwa.com/Content/LocationMap/DEALER-ENCLAVE_SEP-2026.jpg",
+    mapLabel: "Official zone map (JPG)",
+  },
+];
+
 export const dhaListings: Project[] = [
   {
     slug: "dha-gujranwala-5-marla-plot-sector-a",
@@ -156,11 +339,13 @@ export const dhaListings: Project[] = [
     type: "Plot",
     purpose: "buy",
     priceFrom: 4500000,
+    priceTo: 5500000,
     currency: "PKR",
     configuration: "5 Marla Residential Plot",
     beds: "—",
     baths: 0,
     area: "5 Marla",
+    areaName: "DHA Gujranwala",
     status: "For Sale",
     handover: "Non-possession",
     paymentPlan: "Full payment",
@@ -179,11 +364,13 @@ export const dhaListings: Project[] = [
     type: "Plot",
     purpose: "buy",
     priceFrom: 2300000,
+    priceTo: 3500000,
     currency: "PKR",
     configuration: "5 Marla Residential Plot",
     beds: "—",
     baths: 0,
     area: "5 Marla",
+    areaName: "DHA Gujranwala",
     status: "For Sale",
     handover: "Construction ready",
     paymentPlan: "Full payment",
@@ -202,11 +389,13 @@ export const dhaListings: Project[] = [
     type: "Plot",
     purpose: "buy",
     priceFrom: 9500000,
+    priceTo: 10500000,
     currency: "PKR",
     configuration: "10 Marla Residential Plot",
     beds: "—",
     baths: 0,
     area: "10 Marla",
+    areaName: "DHA Gujranwala",
     status: "For Sale",
     handover: "Possession live",
     paymentPlan: "Full payment",
@@ -225,11 +414,13 @@ export const dhaListings: Project[] = [
     type: "Plot",
     purpose: "buy",
     priceFrom: 4200000,
+    priceTo: 9000000,
     currency: "PKR",
     configuration: "10 Marla Residential Plot",
     beds: "—",
     baths: 0,
     area: "10 Marla",
+    areaName: "DHA Gujranwala",
     status: "For Sale",
     handover: "Non-possession",
     paymentPlan: "Full payment",
@@ -248,11 +439,13 @@ export const dhaListings: Project[] = [
     type: "Plot",
     purpose: "buy",
     priceFrom: 10500000,
+    priceTo: 13500000,
     currency: "PKR",
     configuration: "1 Kanal Residential Plot",
     beds: "—",
     baths: 0,
     area: "1 Kanal",
+    areaName: "DHA Gujranwala",
     status: "For Sale",
     handover: "Possession live",
     paymentPlan: "Full payment",
@@ -271,11 +464,13 @@ export const dhaListings: Project[] = [
     type: "Plot",
     purpose: "buy",
     priceFrom: 27500000,
+    priceTo: 30000000,
     currency: "PKR",
     configuration: "1 Kanal Residential Plot",
     beds: "—",
     baths: 0,
     area: "1 Kanal",
+    areaName: "DHA Gujranwala",
     status: "For Sale",
     handover: "Possession live",
     paymentPlan: "Full payment",
@@ -294,11 +489,13 @@ export const dhaListings: Project[] = [
     type: "House",
     purpose: "buy",
     priceFrom: 37000000,
+    priceTo: 42000000,
     currency: "PKR",
     configuration: "5 Bed, 6 Bath House",
     beds: "5",
     baths: 6,
     area: "10 Marla",
+    areaName: "DHA Gujranwala",
     status: "Ready",
     handover: "Ready to move",
     paymentPlan: "Full payment / bank finance available",
@@ -308,9 +505,109 @@ export const dhaListings: Project[] = [
       "A ready 10 Marla house in Sector G, DHA Gujranwala — 5 bedrooms, 6 baths, 2 kitchens, in a settled block near the park and hospital. Indicative asking range PKR 3.7–4.2 crore (checked 3 Dec 2026).",
     amenities: ["Ready to move", "5 bedrooms", "2 kitchens", "Near park and hospital"],
   },
+  {
+    slug: "dha-gujranwala-5-marla-file-sector-a",
+    name: "5 Marla File, Sector A — DHA Gujranwala",
+    location: "Sector A, DHA Gujranwala",
+    city: "Gujranwala",
+    country: "Pakistan",
+    developer: "DHA Gujranwala",
+    type: "File",
+    purpose: "buy",
+    priceFrom: 4500000,
+    priceTo: 5500000,
+    currency: "PKR",
+    configuration: "5 Marla File",
+    beds: "—",
+    baths: 0,
+    area: "5 Marla",
+    areaName: "DHA Gujranwala",
+    status: "For Sale",
+    handover: "Ask the office",
+    paymentPlan: "Full payment",
+    tagline: "A 5 Marla file in Sector A, all dues clear.",
+    description:
+      "A 5 Marla file in Sector A, DHA Gujranwala. Asking range PKR 45–55 lakh from the DHA sector rates (checked 7 Dec 2026) — confirm the live rate with the office before paying anything.",
+    amenities: ["Gated DHA community", "Wide roads", "Parks nearby", "Near Main GT Road"],
+  },
+  {
+    slug: "dha-gujranwala-10-marla-file-sector-b",
+    name: "10 Marla File, Sector B — DHA Gujranwala",
+    location: "Sector B, DHA Gujranwala",
+    city: "Gujranwala",
+    country: "Pakistan",
+    developer: "DHA Gujranwala",
+    type: "File",
+    purpose: "buy",
+    priceFrom: 7000000,
+    priceTo: 8500000,
+    currency: "PKR",
+    configuration: "10 Marla File",
+    beds: "—",
+    baths: 0,
+    area: "10 Marla",
+    areaName: "DHA Gujranwala",
+    status: "For Sale",
+    handover: "Ask the office",
+    paymentPlan: "Full payment",
+    tagline: "A 10 Marla file in Sector B, all dues clear.",
+    description:
+      "A 10 Marla file in Sector B, DHA Gujranwala. Asking range PKR 70–85 lakh from the DHA sector rates (checked 7 Dec 2026).",
+    amenities: ["Gated DHA community", "Wide roads", "Parks nearby", "Near Main GT Road"],
+  },
+  {
+    slug: "dha-gujranwala-5-marla-file-sector-k",
+    name: "5 Marla File, Sector K — DHA Gujranwala",
+    location: "Sector K, DHA Gujranwala",
+    city: "Gujranwala",
+    country: "Pakistan",
+    developer: "DHA Gujranwala",
+    type: "File",
+    purpose: "buy",
+    priceFrom: 2300000,
+    priceTo: 3500000,
+    currency: "PKR",
+    configuration: "5 Marla File",
+    beds: "—",
+    baths: 0,
+    area: "5 Marla",
+    areaName: "DHA Gujranwala",
+    status: "For Sale",
+    handover: "Ask the office",
+    paymentPlan: "Full payment",
+    tagline: "A 5 Marla file in Sector K, all dues clear.",
+    description:
+      "A 5 Marla file in Sector K, DHA Gujranwala. Asking range PKR 23–35 lakh from the DHA sector rates (checked 7 Dec 2026).",
+    amenities: ["Gated DHA community", "Construction ready", "Parks nearby", "Near Main GT Road"],
+  },
+  {
+    slug: "dha-gujranwala-1-kanal-file-executive-block",
+    name: "1 Kanal File, Executive Block — DHA Gujranwala",
+    location: "Executive Block, DHA Gujranwala",
+    city: "Gujranwala",
+    country: "Pakistan",
+    developer: "DHA Gujranwala",
+    type: "File",
+    purpose: "buy",
+    priceFrom: 25000000,
+    priceTo: 30000000,
+    currency: "PKR",
+    configuration: "1 Kanal File",
+    beds: "—",
+    baths: 0,
+    area: "1 Kanal",
+    areaName: "DHA Gujranwala",
+    status: "For Sale",
+    handover: "Ask the office",
+    paymentPlan: "Full payment",
+    tagline: "A 1 Kanal file in Executive Block, all dues clear.",
+    description:
+      "A 1 Kanal file in the Executive Block, DHA Gujranwala. Asking range PKR 2.5–3 crore from the DHA sector rates (checked 7 Dec 2026).",
+    amenities: ["Premium block", "Wide boulevards", "Gated DHA community"],
+  },
 ];
 
-/** Every listing on the site — DHA Gujranwala (7) + the other 6 Gujranwala areas (1 each). Gujranwala only. */
+/** Every listing on the site — DHA Gujranwala (11: 7 plots/house + 4 files) + the other 6 Gujranwala areas (1 each). Gujranwala only. */
 import { areaListings } from "./gujranwala-areas";
 export const allListings: Project[] = [...dhaListings, ...(areaListings as Project[])];
 

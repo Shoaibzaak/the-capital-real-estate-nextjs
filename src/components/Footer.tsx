@@ -18,7 +18,7 @@ export default function Footer() {
           <h3 className="font-bold text-white">Quick Links</h3>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link className="hover:text-white" href="/">Home</Link></li>
-            <li><Link className="hover:text-white" href="/projects">Trending Projects</Link></li>
+            <li><Link className="hover:text-white" href="/dha-plots-files">DHA Plots &amp; Files</Link></li>
             <li><Link className="hover:text-white" href="/gujranwala-areas">Gujranwala Areas</Link></li>
             <li><Link className="hover:text-white" href="/dha-gujranwala">DHA Gujranwala</Link></li>
             <li><Link className="hover:text-white" href="/services">Services</Link></li>
@@ -32,7 +32,7 @@ export default function Footer() {
             <li><Link className="hover:text-white" href="/services">Consultancy</Link></li>
             <li><Link className="hover:text-white" href="/services">Buying</Link></li>
             <li><Link className="hover:text-white" href="/services">Selling</Link></li>
-            <li><Link className="hover:text-white" href="/projects">DHA Gujranwala Properties</Link></li>
+            <li><Link className="hover:text-white" href="/dha-sectors">DHA Sectors — Official Maps</Link></li>
             <li><Link className="hover:text-white" href="/gujranwala-areas">All 7 Gujranwala Areas</Link></li>
           </ul>
         </div>

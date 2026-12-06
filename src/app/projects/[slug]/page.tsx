@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { agency, allListings, formatPrice, getProject } from "@/data/projects";
+import { agency, formatPrice } from "@/data/projects";
+import { getListing, getListings } from "@/lib/listings";
 import ProjectCard from "@/components/ProjectCard";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
 
-export function generateStaticParams() {
-  return allListings.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const listings = await getListings();
+  return listings.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = getProject(params.slug);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const p = await getListing(params.slug);
   if (!p) return { title: "Project not found" };
   return {
     title: `${p.name} | The Capital Real Estate`,
@@ -19,17 +21,18 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function ProjectDetail({ params }: { params: { slug: string } }) {
-  const p = getProject(params.slug);
+export default async function ProjectDetail({ params }: { params: { slug: string } }) {
+  const p = await getListing(params.slug);
   if (!p) notFound();
-  const related = allListings.filter((x) => x.slug !== p.slug && x.city === p.city).slice(0, 3);
+  const listings = await getListings();
+  const related = listings.filter((x) => x.slug !== p.slug && x.city === p.city).slice(0, 3);
   // The developer name is already inside most locations
   // ("Sector A, DHA Gujranwala") — only show it separately when it adds info.
   const showDeveloper = !p.location.toLowerCase().includes(p.developer.toLowerCase());
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 md:py-12">
-      <Link href="/projects" className="text-sm font-bold text-brand-600 hover:underline">← All projects</Link>
+      <Link href="/dha-plots-files" className="text-sm font-bold text-brand-600 hover:underline">← All plots &amp; files</Link>
       <div className="mt-4 grid gap-10 lg:grid-cols-3">
         <div className="lg:col-span-2">
           {p.image ? (

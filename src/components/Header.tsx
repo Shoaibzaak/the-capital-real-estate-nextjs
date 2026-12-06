@@ -8,7 +8,8 @@ import { gujranwalaAreas } from "@/data/gujranwala-areas";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
+  { href: "/dha-plots-files", label: "DHA Plots & Files" },
+  { href: "/dha-sectors", label: "DHA Sectors" },
   { href: "/dha-gujranwala", label: "DHA Gujranwala" },
   { href: "/gujranwala-areas", label: "Gujranwala Areas" },
   { href: "/services", label: "Services" },

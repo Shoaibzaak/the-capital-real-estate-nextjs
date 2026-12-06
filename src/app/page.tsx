@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { agency, allListings, dhaListings, services, values } from "@/data/projects";
+import { agency, services, values } from "@/data/projects";
 import { getDhaPrices } from "@/lib/prices";
+import { getListings } from "@/lib/listings";
 import ProjectCard from "@/components/ProjectCard";
 import dynamic from "next/dynamic";
 const DhaLeafletMap = dynamic(() => import("@/components/DhaLeafletMap"), { ssr: false });
@@ -14,8 +15,9 @@ export default async function Home() {
   // DHA sector prices come from the Google Sheet rate sheet when connected;
   // otherwise the prices baked into the code are shown (same values).
   const { sectors: dhaSectors, checkedOn } = await getDhaPrices();
-  const trending = allListings.slice(0, 6);
-  const featured = dhaListings.slice(0, 2);
+  const listings = await getListings();
+  const trending = listings.slice(0, 6);
+  const featured = listings.filter((p) => p.areaName === "DHA Gujranwala").slice(0, 2);
 
   return (
     <>
@@ -44,7 +46,7 @@ export default async function Home() {
             </p>
             {/* Trust signals */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-white/90">
-              <span><strong className="text-white">{allListings.length}</strong> listings</span>
+              <span><strong className="text-white">{listings.length}</strong> listings</span>
               <span className="hidden h-4 w-px bg-white/30 sm:block" />
               <span><strong className="text-white">7</strong> Gujranwala areas</span>
               <span className="hidden h-4 w-px bg-white/30 sm:block" />
@@ -56,7 +58,7 @@ export default async function Home() {
         </div>
         {/* Search card overlapping the hero */}
         <div className="relative z-10 mx-auto -mt-16 max-w-7xl px-4 md:-mt-24">
-          <SearchFilter variant="hero" />
+          <SearchFilter variant="hero" listings={listings} />
         </div>
       </section>
 
@@ -95,6 +97,9 @@ export default async function Home() {
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href="/dha-gujranwala" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
             See the full DHA price guide →
+          </Link>
+          <Link href="/dha-sectors" className="inline-block rounded-full border-2 border-brand-600 px-6 py-3 font-bold text-brand-600 hover:bg-red-50">
+            All DHA sectors &amp; official maps →
           </Link>
         </div>
       </section>
@@ -149,7 +154,7 @@ export default async function Home() {
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">Most in-demand right now</h2>
             <p className="mt-2 text-slate-500">Hand-picked plots and houses in Gujranwala — priced from the guide, verified by our office.</p>
           </div>
-          <Link href="/projects" className="hidden font-bold text-brand-600 hover:underline md:block">View all projects →</Link>
+          <Link href="/dha-plots-files" className="hidden font-bold text-brand-600 hover:underline md:block">View all plots &amp; files →</Link>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {trending.slice(0, 6).map((p) => (

@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { allListings, type Project, type PropertyType } from "@/data/projects";
+import Link from "next/link";
+import { type Project, type PropertyType } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 
 const MAX_BUDGETS = [
@@ -12,7 +13,7 @@ const MAX_BUDGETS = [
   { label: "Up to PKR 100,000,000", value: 100000000, currency: "PKR" },
 ];
 
-export default function SearchFilter({ variant = "page" }: { variant?: "page" | "hero" }) {
+export default function SearchFilter({ listings, variant = "page" }: { listings: Project[]; variant?: "page" | "hero" }) {
   const [purpose, setPurpose] = useState<"buy" | "rent" | "all">("buy");
   const [city, setCity] = useState<"All" | "Gujranwala">("All");
   const [type, setType] = useState<"All" | PropertyType>("All");
@@ -20,19 +21,19 @@ export default function SearchFilter({ variant = "page" }: { variant?: "page" | 
   const [maxBudget, setMaxBudget] = useState(0);
 
   const filtered: Project[] = useMemo(() => {
-    return allListings.filter((p) => {
+    return listings.filter((p) => {
       if (purpose !== "all" && p.purpose !== purpose) return false;
       if (city !== "All" && p.city !== city) return false;
       if (type !== "All" && p.type !== type) return false;
       if (maxBudget > 0 && p.priceFrom > maxBudget) return false;
       if (query) {
         const q = query.toLowerCase();
-        const hay = `${p.name} ${p.location} ${p.developer} ${p.city}`.toLowerCase();
+        const hay = `${p.name} ${p.location} ${p.developer} ${p.city} ${p.areaName ?? ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [purpose, city, type, query, maxBudget]);
+  }, [purpose, city, type, query, maxBudget, listings]);
 
   const sectionClass =
     variant === "hero"
@@ -75,6 +76,7 @@ export default function SearchFilter({ variant = "page" }: { variant?: "page" | 
             <option value="Apartment">Apartment</option>
             <option value="House">House</option>
             <option value="Plot">Plot</option>
+            <option value="File">File</option>
             <option value="Commercial">Commercial</option>
           </select>
           <select value={maxBudget} onChange={(e) => setMaxBudget(Number(e.target.value))} className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium">
@@ -107,11 +109,20 @@ export default function SearchFilter({ variant = "page" }: { variant?: "page" | 
           <p className="mt-1 text-sm text-slate-500">Try widening the location, type or budget.</p>
         </div>
       ) : (
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
-          ))}
-        </div>
+        <>
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {(variant === "hero" ? filtered.slice(0, 6) : filtered).map((p) => (
+              <ProjectCard key={p.slug} project={p} />
+            ))}
+          </div>
+          {variant === "hero" && filtered.length > 6 && (
+            <div className="mt-6 text-center">
+              <Link href="/dha-plots-files" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
+                View all {filtered.length} properties →
+              </Link>
+            </div>
+          )}
+        </>
       )}
     </section>
   );
