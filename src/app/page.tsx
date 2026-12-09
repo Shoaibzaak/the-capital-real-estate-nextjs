@@ -154,7 +154,7 @@ export default async function Home() {
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">Most in-demand right now</h2>
             <p className="mt-2 text-slate-500">Hand-picked plots and houses in Gujranwala — priced from the guide, verified by our office.</p>
           </div>
-          <Link href="/dha-plots-files" className="hidden font-bold text-brand-600 hover:underline md:block">View all plots &amp; files →</Link>
+          <Link href="/dha-plots-files" className="hidden font-bold text-brand-600 hover:underline md:block">View all plots →</Link>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {trending.slice(0, 6).map((p) => (

@@ -32,7 +32,7 @@ export default function DhaSectorsPage() {
       </p>
       <p className="mt-3 max-w-3xl text-slate-600">
         <strong className="text-slate-900">The Capital Real Estate covers all of DHA Gujranwala</strong> — the
-        sectors below are the ones we currently have plots and files in. Every other sector is shown{" "}
+        sectors below are the ones we currently have plots in. Every other sector is shown{" "}
         <strong className="text-slate-900">for reference</strong>, so you can find your way around the whole
         of DHA Gujranwala before you ask us about a plot.
       </p>
@@ -60,7 +60,7 @@ export default function DhaSectorsPage() {
       <section className="mt-12">
         <h2 className="text-2xl font-extrabold text-slate-900">DHA sectors — The Capital deals here</h2>
         <p className="mt-2 text-sm text-slate-500">
-          The sectors we currently have plots and files in. Ask us for the live rate on any of these.
+          The sectors we currently have plots in. Ask us for the live rate on any of these.
         </p>
         <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {dealsHere.map((s) => (

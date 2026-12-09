@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
  * Instant refresh for the listings from the Google Sheet.
  *
  * GET /api/revalidate-listings?secret=<PRICES_REVALIDATE_SECRET>
- * Revalidates every page that shows listings (home, DHA Plots & Files,
+ * Revalidates every page that shows listings (home, DHA Plots,
  * the projects list and detail pages) so the next visitor sees the Sheet's
  * newest listings right away, instead of waiting for the hourly re-check.
  * Wrong or missing secret → 401. It shares the secret with

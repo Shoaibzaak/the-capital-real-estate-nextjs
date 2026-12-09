@@ -164,7 +164,7 @@ export interface DhaOfficialMap {
 }
 
 export const dhaOfficialMaps: DhaOfficialMap[] = [
-  // Sectors The Capital deals in — plots & files in hand
+  // Sectors The Capital deals in — plots in hand
   {
     name: "Sector A",
     kind: "Residential sector",

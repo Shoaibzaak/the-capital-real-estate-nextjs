@@ -18,7 +18,7 @@ export default function Footer() {
           <h3 className="font-bold text-white">Quick Links</h3>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link className="hover:text-white" href="/">Home</Link></li>
-            <li><Link className="hover:text-white" href="/dha-plots-files">DHA Plots &amp; Files</Link></li>
+            <li><Link className="hover:text-white" href="/dha-plots-files">DHA Plots</Link></li>
             <li><Link className="hover:text-white" href="/gujranwala-areas">Gujranwala Areas</Link></li>
             <li><Link className="hover:text-white" href="/dha-gujranwala">DHA Gujranwala</Link></li>
             <li><Link className="hover:text-white" href="/services">Services</Link></li>

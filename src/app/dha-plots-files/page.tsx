@@ -4,9 +4,9 @@ import { agency } from "@/data/projects";
 import { getListings } from "@/lib/listings";
 
 export const metadata: Metadata = {
-  title: "DHA Plots & Files | The Capital Real Estate",
+  title: "DHA Plots | The Capital Real Estate",
   description:
-    "DHA Gujranwala plots and files for sale — prices from our DHA sector rate sheet, checked 7 December 2026. The Capital Real Estate, Commercial Zone 2, DHA Gujranwala.",
+    "DHA Gujranwala plots for sale — asking prices from our 9 December 2026 list. The Capital Real Estate, Commercial Zone 2, DHA Gujranwala.",
 };
 
 export const revalidate = 3600;
@@ -32,10 +32,10 @@ export default async function DhaPlotsFilesPage() {
   );
   return (
     <div className="mx-auto max-w-7xl px-4 py-12">
-      <p className="text-sm font-bold uppercase tracking-widest text-brand-600">DHA Plots &amp; Files · {dhaPlotsFiles.length} listings</p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">DHA plots &amp; files</h1>
+      <p className="text-sm font-bold uppercase tracking-widest text-brand-600">DHA Plots · {dhaPlotsFiles.length} listings</p>
+      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">DHA Plots</h1>
       <p className="mt-2 max-w-2xl text-slate-600">
-        Plots and files in DHA Gujranwala. Prices are the sector ranges from our DHA rate sheet — WhatsApp us
+        Plots in DHA Gujranwala. Asking prices as listed — WhatsApp us
         for the latest availability before you visit.
       </p>
       <p className="mt-3">
@@ -46,7 +46,7 @@ export default async function DhaPlotsFilesPage() {
         <table className="w-full min-w-[820px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b-2 border-brand-900/20 bg-slate-900 text-white">
-              <th className="px-4 py-3 font-bold">Plot / File</th>
+              <th className="px-4 py-3 font-bold">Plot</th>
               <th className="px-4 py-3 font-bold">Asking Price</th>
               <th className="px-4 py-3 font-bold">Sector</th>
               <th className="px-4 py-3 font-bold">Details</th>
@@ -84,7 +84,7 @@ export default async function DhaPlotsFilesPage() {
       </div>
 
       <p className="mt-4 text-sm text-slate-500">
-        Prices are indicative sector ranges from our DHA Sector Pricing Ranges sheet, checked 7 December 2026.
+        Prices are the asking prices from our 9 December 2026 list.
         Confirm the live rate with our office before paying anything.
       </p>
     </div>
