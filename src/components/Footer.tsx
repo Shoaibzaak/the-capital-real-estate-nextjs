@@ -48,8 +48,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-slate-800 py-4 text-center text-xs text-slate-400">
-        © {new Date().getFullYear()} {agency.name}. All rights reserved. ·
-        Static demo replica built with Next.js — project prices are indicative starting prices.
+        © {new Date().getFullYear()} {agency.name}. All rights reserved.
       </div>
     </footer>
   );

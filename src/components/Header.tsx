@@ -27,7 +27,8 @@ export default function Header() {
           <span>{agency.addressShort} · {agency.hours}</span>
           <span className="flex items-center gap-4">
             <span>{allListings.length} listings · {gujranwalaAreas.length} Gujranwala areas</span>
-            <a className="hover:text-white" href={`mailto:${agency.email}`}>{agency.email}</a>
+            {/* Zahid Khan's number, blinking to catch the eye — tap to call. */}
+            <a className="animate-pulse font-bold text-white hover:text-red-300" href={`tel:+${agency.whatsappNumber}`} title="Call Zahid Khan — The Capital Real Estate">📞 {agency.phoneDisplay}</a>
           </span>
         </div>
       </div>

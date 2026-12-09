@@ -87,17 +87,20 @@ export default function ProjectCard({ project }: { project: Project }) {
           {locationLine}
         </p>
         <p className="mt-2 line-clamp-2 min-h-[2.5rem] text-sm text-slate-600">{project.tagline}</p>
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-y border-slate-100 py-3 text-[13px] font-semibold text-slate-700">
-          <span className="flex items-center gap-1.5">
-            <BedIcon /> {project.beds} {project.type === "Plot" ? "" : "Beds"}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <BathIcon /> {project.baths} Bath
-          </span>
-          <span className="flex items-center gap-1.5">
-            <AreaIcon /> {project.area}
-          </span>
-        </div>
+        {/* Beds / baths / area only make sense for a house — never show them on a plot. */}
+        {project.type === "House" && (
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-y border-slate-100 py-3 text-[13px] font-semibold text-slate-700">
+            <span className="flex items-center gap-1.5">
+              <BedIcon /> {project.beds} Beds
+            </span>
+            <span className="flex items-center gap-1.5">
+              <BathIcon /> {project.baths} Bath
+            </span>
+            <span className="flex items-center gap-1.5">
+              <AreaIcon /> {project.area}
+            </span>
+          </div>
+        )}
         <div className="mt-4 flex items-end justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Starting from</p>

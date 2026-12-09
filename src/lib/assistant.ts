@@ -43,7 +43,9 @@ function areaAnswer(area: (typeof gujranwalaAreas)[number]): string {
 function projectAnswer(name: string): string {
   const p = allListings.find((x) => x.name.toLowerCase().includes(name.toLowerCase()));
   if (!p) return "";
-  return `${p.name} — ${p.location}, ${p.country}.\n${p.tagline}\nStarting from ${formatPrice(p)} (indicative, checked ${CHECKED_ON}).\n${p.configuration} · ${p.area} · ${p.status} · Handover: ${p.handover}.\n${p.description}\n\nSee it here: /projects/${p.slug}`;
+  // A plot has no size yet, so its area is "—" — don't show that empty detail.
+  const areaPart = p.area && p.area !== "—" ? ` · ${p.area}` : "";
+  return `${p.name} — ${p.location}, ${p.country}.\n${p.tagline}\nStarting from ${formatPrice(p)} (indicative, checked ${CHECKED_ON}).\n${p.configuration}${areaPart} · ${p.status} · Handover: ${p.handover}.\n${p.description}\n\nSee it here: /projects/${p.slug}`;
 }
 
 function teamAnswer(): string {

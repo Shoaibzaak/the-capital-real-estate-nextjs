@@ -60,14 +60,24 @@ export default async function ProjectDetail({ params }: { params: { slug: string
               </div>
             </div>
           )}
-          {/* Key facts — Zillow / Bayut style grid */}
+          {/* Key facts — Zillow / Bayut style grid. Bedrooms / bathrooms / area
+              only make sense for a house; a plot shows type, sector, handover
+              and payment plan instead — never empty "—" / "0" details. */}
           <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {[
-              { label: "Bedrooms", value: p.beds },
-              { label: "Bathrooms", value: String(p.baths) },
-              { label: "Area", value: p.area },
-              { label: "Handover", value: p.handover },
-            ].map((f) => (
+            {(p.type === "House"
+              ? [
+                  { label: "Bedrooms", value: p.beds },
+                  { label: "Bathrooms", value: String(p.baths) },
+                  { label: "Area", value: p.area },
+                  { label: "Handover", value: p.handover },
+                ]
+              : [
+                  { label: "Type", value: p.type },
+                  { label: "Sector", value: p.location.split(",")[0] },
+                  { label: "Handover", value: p.handover },
+                  { label: "Payment plan", value: p.paymentPlan },
+                ]
+            ).map((f) => (
               <div key={f.label} className="rounded-2xl bg-white p-4 text-center shadow-[0_2px_12px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/80">
                 <p className="text-lg font-black text-slate-900">{f.value}</p>
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{f.label}</p>
@@ -90,9 +100,14 @@ export default async function ProjectDetail({ params }: { params: { slug: string
           <p className="mt-1 text-3xl font-black tracking-tight text-slate-900">{formatPrice(p)}</p>
           <p className="mt-1 text-sm text-slate-500">{p.configuration}</p>
           <dl className="mt-5 space-y-3 text-sm">
-            <div className="flex justify-between border-b border-slate-100 pb-2"><dt className="text-slate-500">Bedrooms</dt><dd className="font-semibold">{p.beds}</dd></div>
-            <div className="flex justify-between border-b border-slate-100 pb-2"><dt className="text-slate-500">Bathrooms</dt><dd className="font-semibold">{p.baths}</dd></div>
-            <div className="flex justify-between border-b border-slate-100 pb-2"><dt className="text-slate-500">Area</dt><dd className="font-semibold">{p.area}</dd></div>
+            {/* Bedrooms / bathrooms / area only for a house — never on a plot. */}
+            {p.type === "House" && (
+              <>
+                <div className="flex justify-between border-b border-slate-100 pb-2"><dt className="text-slate-500">Bedrooms</dt><dd className="font-semibold">{p.beds}</dd></div>
+                <div className="flex justify-between border-b border-slate-100 pb-2"><dt className="text-slate-500">Bathrooms</dt><dd className="font-semibold">{p.baths}</dd></div>
+                <div className="flex justify-between border-b border-slate-100 pb-2"><dt className="text-slate-500">Area</dt><dd className="font-semibold">{p.area}</dd></div>
+              </>
+            )}
             <div className="flex justify-between border-b border-slate-100 pb-2"><dt className="text-slate-500">Handover</dt><dd className="font-semibold">{p.handover}</dd></div>
             <div className="flex justify-between"><dt className="text-slate-500">Payment plan</dt><dd className="font-semibold text-right">{p.paymentPlan}</dd></div>
           </dl>
