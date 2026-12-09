@@ -3,6 +3,7 @@ import Link from "next/link";
 import { agency, dhaFacts, dhaListings, formatLakh } from "@/data/projects";
 import { getDhaPrices } from "@/lib/prices";
 import ProjectCard from "@/components/ProjectCard";
+import DhaMapPdfCard from "@/components/DhaMapPdfCard";
 import dynamic from "next/dynamic";
 const DhaLeafletMap = dynamic(() => import("@/components/DhaLeafletMap"), { ssr: false });
 
@@ -154,6 +155,8 @@ export default async function DhaGujranwalaPage() {
           </a>{" "}
           (360 virtual tour).
         </p>
+        {/* Full DHA map PDF — the owner's branded poster from Google Drive */}
+        <DhaMapPdfCard />
       </section>
 
       {/* Sources + CTA */}

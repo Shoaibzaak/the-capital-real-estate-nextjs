@@ -4,6 +4,7 @@ import { agency, services, values } from "@/data/projects";
 import { getDhaPrices } from "@/lib/prices";
 import { getListings } from "@/lib/listings";
 import ProjectCard from "@/components/ProjectCard";
+import DhaMapPdfCard from "@/components/DhaMapPdfCard";
 import dynamic from "next/dynamic";
 const DhaLeafletMap = dynamic(() => import("@/components/DhaLeafletMap"), { ssr: false });
 import SearchFilter from "@/components/SearchFilter";
@@ -102,6 +103,8 @@ export default async function Home() {
             All DHA sectors &amp; official maps →
           </Link>
         </div>
+        {/* Full DHA map PDF — the owner's branded poster from Google Drive */}
+        <DhaMapPdfCard />
       </section>
 
       {/* All Gujranwala societies banner */}
