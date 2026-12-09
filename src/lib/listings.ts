@@ -14,8 +14,8 @@
  *
  * FALLBACK: if the env var is not set, the fetch fails, or the Sheet is
  * empty/badly formed, this returns the listings baked into the code
- * (src/data/projects.ts + src/data/gujranwala-areas.ts — the 17 records
- * from 7 Dec 2026) so the pages never go blank.
+ * (src/data/projects.ts — the 15 real DHA plots from the 9 Dec 2026
+ * handwritten list) so the pages never go blank.
  *
  * Sheet format (tab "Listings", first row = headers, exact names):
  *   slug | title | area | sector | type | size | beds | baths |
@@ -27,7 +27,8 @@
  *   - sector: e.g. "Sector A", "Sector K", "Executive Block" for DHA;
  *     the society/phase name for the other areas.
  *   - type: Plot | House | File | Commercial.
- *   - size: e.g. "5 Marla", "10 Marla", "1 Kanal".
+ *   - size: e.g. "5 Marla", "10 Marla", "1 Kanal". Leave empty when the size
+ *     is not known — the plot still shows, without a size (see toProject).
  *   - beds: "—" for plots/files, a number for houses. baths: 0 for plots.
  *   - price_from_pkr / price_to_pkr: numbers in PKR (no commas, no "lakh").
  *     price_from is the "Starting from" price on the card; price_to is the
@@ -111,7 +112,9 @@ function toProject(r: Record<string, string>): Project | null {
   const size = (r.size ?? "").trim();
   const priceFrom = num(r.price_from_pkr);
   const priceTo = num(r.price_to_pkr);
-  if (!slug || !title || !area || !sector || !size || priceFrom === null) return null;
+  // Size may be blank (the 9 Dec 2026 list has no sizes) — the plot still
+  // shows, with "Residential Plot" and no size. Never invent a size here.
+  if (!slug || !title || !area || !sector || priceFrom === null) return null;
   if (!VALID_AREAS.includes(area)) return null;
   const safeType: PropertyType = VALID_TYPES.includes(type as PropertyType) ? (type as PropertyType) : "Plot";
   const status: Project["status"] = VALID_STATUS.includes(r.status as Project["status"])
@@ -133,13 +136,13 @@ function toProject(r: Record<string, string>): Project | null {
     currency: "PKR",
     configuration:
       safeType === "Plot"
-        ? `${size} Residential Plot`
+        ? size ? `${size} Residential Plot` : "Residential Plot"
         : safeType === "Commercial"
-          ? `${size} Commercial Plot`
-          : `${size} ${safeType}`,
+          ? size ? `${size} Commercial Plot` : "Commercial Plot"
+          : size ? `${size} ${safeType}` : safeType,
     beds: (r.beds ?? "—").trim() || "—",
     baths: num(r.baths) ?? 0,
-    area: size,
+    area: size || "—",
     areaName: area,
     status,
     handover: isHouse ? "Ready to move" : "Ask the office",

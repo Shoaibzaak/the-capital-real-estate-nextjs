@@ -17,7 +17,7 @@ export default async function Home() {
   const { sectors: dhaSectors, checkedOn } = await getDhaPrices();
   const listings = await getListings();
   const trending = listings.slice(0, 6);
-  const featured = listings.filter((p) => p.areaName === "DHA Gujranwala").slice(0, 2);
+  const featured = listings.filter((p) => p.location.startsWith("Commercial Zone")).slice(0, 3);
 
   return (
     <>
@@ -205,13 +205,13 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Discover New Projects */}
+      {/* Discover New Projects — commercial plots */}
       <section className="bg-slate-50 py-16">
         <div className="mx-auto max-w-7xl px-4">
-          <p className="text-sm font-bold uppercase tracking-widest text-brand-600">Discover New Projects</p>
-          <h2 className="mt-2 text-3xl font-extrabold text-slate-900">Featured in DHA Gujranwala</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {featured.slice(0, 2).map((p) => (
+          <p className="text-sm font-bold uppercase tracking-widest text-brand-600">Featured</p>
+          <h2 className="mt-2 text-3xl font-extrabold text-slate-900">Commercial plots in DHA Gujranwala</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {featured.slice(0, 3).map((p) => (
               <ProjectCard key={p.slug} project={p} />
             ))}
           </div>
