@@ -143,7 +143,7 @@ export const dhaFacts = {
     "Zameen.com average asking price, Aug 2026: 5 Marla plot PKR 41.6 lakh; 10 Marla plot PKR 77.2 lakh",
   checkedOn: "7 December 2026",
   sources: [
-    { name: "Sector rates supplied by the owner (7 December 2026)", url: "https://docs.google.com/spreadsheets/d/1UNGhN2PTgzCJayK6jAZtzALcGop-pIfgC1jM74dxXAg/edit" },
+    { name: "Sector rates supplied by the owner", url: "https://docs.google.com/spreadsheets/d/1UNGhN2PTgzCJayK6jAZtzALcGop-pIfgC1jM74dxXAg/edit" },
     { name: "DHA Gujranwala official site (dhagwa.com)", url: "https://www.dhagwa.com/" },
     { name: "Zameen.com average asking prices via which.pk", url: "https://which.pk/property/gujranwala/dha-gujranwala/" },
   ]

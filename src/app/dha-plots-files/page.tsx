@@ -6,7 +6,7 @@ import { getListings } from "@/lib/listings";
 export const metadata: Metadata = {
   title: "DHA Plots | The Capital Real Estate",
   description:
-    "DHA Gujranwala plots for sale — asking prices from our 9 December 2026 list. The Capital Real Estate, Commercial Zone 2, DHA Gujranwala.",
+    "DHA Gujranwala plots for sale — asking prices from our current list. The Capital Real Estate, Commercial Zone 2, DHA Gujranwala.",
 };
 
 export const revalidate = 3600;
@@ -84,7 +84,7 @@ export default async function DhaPlotsFilesPage() {
       </div>
 
       <p className="mt-4 text-sm text-slate-500">
-        Prices are the asking prices from our 9 December 2026 list.
+        Prices are the asking prices from our current list.
         Confirm the live rate with our office before paying anything.
       </p>
     </div>

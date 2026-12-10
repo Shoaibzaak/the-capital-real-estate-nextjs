@@ -18,8 +18,8 @@
  *     45, 55, "", "2026-12-07"). Rows are grouped by sector for the cards.
  *   - price_min_lakh / price_max_lakh may be empty (no live rate yet) — the
  *     size is still listed, but no range is shown for it ("Ask the office").
- *   - last_checked is YYYY-MM-DD; the newest date in the Sheet is shown as
- *     the "last checked" date on the pages.
+ *   - last_checked is YYYY-MM-DD; it is still fetched from the Sheet but
+ *     no longer shown on the pages (dates were removed on 2026-12-09).
  * Template: dha-prices-template.csv in the project root.
  */
 

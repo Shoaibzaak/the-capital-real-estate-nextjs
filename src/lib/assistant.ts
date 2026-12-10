@@ -22,7 +22,7 @@
  */
 
 import { agency, allListings, dhaFacts, dhaSectors, formatLakh, formatPrice, services, team, type DhaSector } from "@/data/projects";
-import { CHECKED_ON, gujranwalaAreas } from "@/data/gujranwala-areas";
+import { gujranwalaAreas } from "@/data/gujranwala-areas";
 
 export const QUICK_QUESTIONS = [
   "What is the price of a 5 Marla plot in Sector A?",
@@ -31,7 +31,7 @@ export const QUICK_QUESTIONS = [
   "Where is your office and what are your hours?",
 ];
 
-const DISCLAIMER = ` (Indicative prices, checked ${CHECKED_ON} — confirm the live rate with our office before paying anything.)`;
+const DISCLAIMER = ` (Indicative prices — confirm the live rate with our office before paying anything.)`;
 
 function areaAnswer(area: (typeof gujranwalaAreas)[number]): string {
   const rows = area.priceGuide
@@ -45,7 +45,7 @@ function projectAnswer(name: string): string {
   if (!p) return "";
   // A plot has no size yet, so its area is "—" — don't show that empty detail.
   const areaPart = p.area && p.area !== "—" ? ` · ${p.area}` : "";
-  return `${p.name} — ${p.location}, ${p.country}.\n${p.tagline}\nStarting from ${formatPrice(p)} (indicative, checked ${CHECKED_ON}).\n${p.configuration}${areaPart} · ${p.status} · Handover: ${p.handover}.\n${p.description}\n\nSee it here: /projects/${p.slug}`;
+  return `${p.name} — ${p.location}, ${p.country}.\n${p.tagline}\nStarting from ${formatPrice(p)} (indicative).\n${p.configuration}${areaPart} · ${p.status} · Handover: ${p.handover}.\n${p.description}\n\nSee it here: /projects/${p.slug}`;
 }
 
 function teamAnswer(): string {
@@ -130,8 +130,8 @@ function cheapestForSize(sectors: DhaSector[], size: string): string | null {
 
 export function answerQuestion(raw: string, data?: PriceData): string {
   const q = raw.toLowerCase().trim();
-  const { sectors, checkedOn } = data ?? FALLBACK_DATA;
-  const disclaimer = ` (Indicative prices, checked ${checkedOn} — confirm the live rate with our office before paying anything.)`;
+  const { sectors } = data ?? FALLBACK_DATA;
+  const disclaimer = ` (Indicative prices — confirm the live rate with our office before paying anything.)`;
   if (!q) return "Ask me about a DHA sector price, a Gujranwala society, a plot or file, our team, or our office — or tap one of the quick questions below.";
 
   // Greeting
@@ -158,7 +158,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
   // Cheapest / best / compare
   if (q.includes("cheapest") || q.includes("lowest price") || q.includes("low budget") || q.includes("affordable")) {
     const d5 = cheapestForSize(sectors, "5 Marla");
-    return `The cheapest entry points in Gujranwala (indicative, checked ${checkedOn}):\n• DHA Gujranwala — ${d5 ?? "5 Marla plot from PKR 23 lakh"}\n• GEPCO Town — 5 Marla plot from PKR 20 lakh\n• Ajwa City — 5 Marla plot from PKR 23 lakh (3-year instalments)\n• Citi Housing — 5 Marla plot from PKR 47 lakh\n• DC Colony — 5 Marla plot from PKR 90 lakh\nA file is NOT a located plot — always verify allocation and dues before paying. Tell me your budget and I can suggest the best fit.`;
+    return `The cheapest entry points in Gujranwala (indicative):\n• DHA Gujranwala — ${d5 ?? "5 Marla plot from PKR 23 lakh"}\n• GEPCO Town — 5 Marla plot from PKR 20 lakh\n• Ajwa City — 5 Marla plot from PKR 23 lakh (3-year instalments)\n• Citi Housing — 5 Marla plot from PKR 47 lakh\n• DC Colony — 5 Marla plot from PKR 90 lakh\nA file is NOT a located plot — always verify allocation and dues before paying. Tell me your budget and I can suggest the best fit.`;
   }
   if (q.includes("best") && (q.includes("invest") || q.includes("area") || q.includes("society"))) {
     return `For investment, most buyers look at DHA Gujranwala (located plots from PKR 23 lakh), Citi Housing (full NOC, Phase 1 sold out), DC Colony (settled, strong resale) and Ajwa City (new society, 3-year instalment plan). For living, DC Colony and Garden Town are the settled choices. Tell me your budget and whether you want to live there or invest, and I will narrow it down.`;
@@ -180,7 +180,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
           })
           .filter((x): x is string => x !== null);
         if (lines.length > 0) {
-          return `${wantSize} in ${wantSector} (indicative, checked ${checkedOn}):\n${lines.join("\n")}${disclaimer}\n\nFull guide: /dha-gujranwala — or WhatsApp ${agency.phoneDisplay} for the live rate.`;
+          return `${wantSize} in ${wantSector} (indicative):\n${lines.join("\n")}${disclaimer}\n\nFull guide: /dha-gujranwala — or WhatsApp ${agency.phoneDisplay} for the live rate.`;
         }
         return `We don't have a ${wantSize} rate listed for ${wantSector} in our rate sheet right now. WhatsApp ${agency.phoneDisplay} with the sector and size and the office will check the live rate for you.`;
       }
@@ -189,7 +189,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
     if (wantSize && !wantSector) {
       const lines = sizeAcrossSectors(sectors, wantSize);
       if (lines.length > 0) {
-        return `${wantSize} plots in DHA Gujranwala (indicative, checked ${checkedOn}):\n${lines.join("\n")}${disclaimer}\n\nFull guide: /dha-gujranwala — or WhatsApp ${agency.phoneDisplay} for the live rate on a specific plot.`;
+        return `${wantSize} plots in DHA Gujranwala (indicative):\n${lines.join("\n")}${disclaimer}\n\nFull guide: /dha-gujranwala — or WhatsApp ${agency.phoneDisplay} for the live rate on a specific plot.`;
       }
       return `We don't have a ${wantSize} rate in our DHA rate sheet right now. WhatsApp ${agency.phoneDisplay} with the size and budget and the office will check the live rate for you.`;
     }
@@ -197,7 +197,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
       const row = sectors.find((x) => x.sector === wantSector) ??
         sectors.find((x) => x.sector.startsWith(wantSector));
       if (row) {
-        return `${row.sector} — ${row.sizes}: ${row.priceNote} (indicative, checked ${checkedOn}).${disclaimer}\n\nFull guide: /dha-gujranwala.`;
+        return `${row.sector} — ${row.sizes}: ${row.priceNote} (indicative).${disclaimer}\n\nFull guide: /dha-gujranwala.`;
       }
     }
   }
@@ -210,7 +210,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
 
   // DHA sectors list
   if (q.includes("sector")) {
-    return `DHA Gujranwala sectors (checked ${checkedOn}):\n` +
+    return `DHA Gujranwala sectors:\n` +
       sectors.map((s) => `• ${s.sector} — ${s.sizes}: ${s.priceNote}`).join("\n") +
       `${disclaimer}\n\nFull guide: /dha-gujranwala`;
   }
@@ -221,7 +221,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
     if (size) {
       const lines = sizeAcrossSectors(sectors, size);
       if (lines.length > 0) {
-        return `DHA Gujranwala — ${size} (indicative, checked ${checkedOn}):\n` +
+        return `DHA Gujranwala — ${size} (indicative):\n` +
           lines.join("\n") +
           `${disclaimer}\n\nFull sector table: /dha-gujranwala`;
       }
@@ -238,7 +238,7 @@ export function answerQuestion(raw: string, data?: PriceData): string {
       cheapestForSize(sectors, "10 Marla"),
       cheapestForSize(sectors, "1 Kanal"),
     ].filter((x): x is string => x !== null);
-    return `Prices depend on the area and size. A few starting points (indicative, checked ${checkedOn}):\n${starts.map((x) => `• ${x}`).join("\n")}\nTell me the society and size (for example "10 Marla in Citi Housing") and I will give you the exact range.`;
+    return `Prices depend on the area and size. A few starting points (indicative):\n${starts.map((x) => `• ${x}`).join("\n")}\nTell me the society and size (for example "10 Marla in Citi Housing") and I will give you the exact range.`;
   }
 
   // Services

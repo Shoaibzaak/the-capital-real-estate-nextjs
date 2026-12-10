@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default async function DhaGujranwalaPage() {
   // DHA prices come from the Google Sheet rate sheet when it is connected;
   // otherwise the prices baked into the code are shown (same values).
-  const { priceGuide: dhaPriceGuide, sectors: dhaSectors, checkedOn, source } = await getDhaPrices();
+  const { priceGuide: dhaPriceGuide, sectors: dhaSectors, source } = await getDhaPrices();
   return (
     <div className="mx-auto max-w-7xl px-4 py-12">
       <p className="text-sm font-bold uppercase tracking-widest text-brand-600">DHA Gujranwala · Main GT Road</p>
@@ -26,18 +26,18 @@ export default async function DhaGujranwalaPage() {
       <p className="mt-3 max-w-3xl text-slate-600">
         DHA Gujranwala is the Defence Housing Authority scheme on Main GT Road, Gujranwala — about 11,000 kanal,
         Phase 1, Sectors A to Q. Our office is right here in the scheme: {agency.address}. Below is the public
-        market picture as of {checkedOn}, so you can see what a located plot actually costs before you call us.
+        market picture, so you can see what a located plot actually costs before you call us.
       </p>
 
       <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-        <strong>Indicative prices — checked {checkedOn}.</strong> These are asking ranges from our rate sheet,
+        <strong>Indicative prices.</strong> These are asking ranges from our rate sheet,
         not live quotes and not official DHA prices. Rates move daily and depend on the exact sector,
         block, corner/park-facing position and dues. Confirm the live rate with our office before
         paying anything — email{" "}
         <a className="font-bold underline" href={`mailto:${agency.email}`}>{agency.email}</a> or visit us at{" "}
         {agency.address}.
         {source === "sheet" ? (
-          <> Prices updated from our rate sheet — last checked {checkedOn}.</>
+          <> Prices from our rate sheet.</>
         ) : (
           <> Prices from our code fallback — the rate sheet could not be read.</>
         )}
@@ -77,7 +77,7 @@ export default async function DhaGujranwalaPage() {
       <section className="mt-12">
         <h2 className="text-2xl font-extrabold text-slate-900">Indicative price guide — DHA Gujranwala</h2>
         <p className="mt-2 text-sm text-slate-500">
-          Asking ranges from our rate sheet, checked {checkedOn}. Not official DHA prices.
+          Asking ranges from our rate sheet. Not official DHA prices.
         </p>
         <div className="mt-4 overflow-x-auto rounded-xl border">
           <table className="w-full min-w-[640px] text-left text-sm">
@@ -145,7 +145,7 @@ export default async function DhaGujranwalaPage() {
         </p>
         {/* DHA map — interactive Leaflet map on our own site */}
         <div className="mt-4">
-          <DhaLeafletMap sectors={dhaSectors} checkedOn={checkedOn} />
+          <DhaLeafletMap sectors={dhaSectors} />
         </div>
         <p className="mt-3 text-sm text-slate-500">
           Switch between satellite and street view with the layer button, top right.
@@ -175,7 +175,7 @@ export default async function DhaGujranwalaPage() {
           </Link>
         </div>
         <p className="mx-auto mt-6 max-w-2xl text-left text-xs text-red-100">
-          Sources: {dhaFacts.sources.map((s) => s.name).join(" · ")}. Prices checked {checkedOn};
+          Sources: {dhaFacts.sources.map((s) => s.name).join(" · ")};
           Zameen.com averages via which.pk. No listing text or photo was copied from those sites.
         </p>
       </section>

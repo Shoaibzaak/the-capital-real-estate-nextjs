@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { agency, allListings, formatLakh } from "@/data/projects";
-import { CHECKED_ON, getArea, gujranwalaAreas } from "@/data/gujranwala-areas";
+import { getArea, gujranwalaAreas } from "@/data/gujranwala-areas";
 import ProjectCard from "@/components/ProjectCard";
 import { WhatsAppCta } from "@/components/WhatsAppButton";
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!area) return { title: "Area not found | The Capital Real Estate" };
   return {
     title: `${area.name} Plots & Houses — Indicative Prices | The Capital Real Estate`,
-    description: `${area.name} — ${area.sizes}. Indicative prices checked ${CHECKED_ON}. ${area.description}`,
+    description: `${area.name} — ${area.sizes}. Indicative prices. ${area.description}`,
   };
 }
 
@@ -59,7 +59,7 @@ export default function AreaDetailPage({ params }: { params: { slug: string } })
       )}
 
       <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-        <strong>Indicative prices — checked {CHECKED_ON}.</strong> Asking ranges from public
+        <strong>Indicative prices.</strong> Asking ranges from public
         market guides, not live quotes and not official society prices. Confirm the live rate
         with our office before paying anything — email{" "}
         <a className="font-bold underline" href={`mailto:${agency.email}`}>{agency.email}</a>.
@@ -127,7 +127,7 @@ export default function AreaDetailPage({ params }: { params: { slug: string } })
 
       <p className="mt-10 text-sm text-slate-500">
         <Link href="/gujranwala-areas" className="font-bold text-brand-600 hover:underline">← All Gujranwala areas</Link>
-        {" · "}Prices checked {CHECKED_ON} from public market guides; no listing text or photo was copied.
+        {" · "}Prices from public market guides; no listing text or photo was copied.
       </p>
     </div>
   );

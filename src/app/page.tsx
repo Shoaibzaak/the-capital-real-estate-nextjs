@@ -15,7 +15,7 @@ export const revalidate = 3600; // Re-check the Google Sheet DHA rate sheet ever
 export default async function Home() {
   // DHA sector prices come from the Google Sheet rate sheet when connected;
   // otherwise the prices baked into the code are shown (same values).
-  const { sectors: dhaSectors, checkedOn } = await getDhaPrices();
+  const { sectors: dhaSectors } = await getDhaPrices();
   const listings = await getListings();
   const trending = listings.slice(0, 6);
   const featured = listings.filter((p) => p.location.startsWith("Commercial Zone")).slice(0, 3);
@@ -70,7 +70,7 @@ export default async function Home() {
             <p className="text-sm font-bold uppercase tracking-widest text-red-300">DHA Gujranwala · Main GT Road</p>
             <h2 className="mt-2 text-2xl font-extrabold">DHA Gujranwala plots, files &amp; houses — live price guide</h2>
             <p className="mt-2 max-w-xl text-slate-300">
-              Located 5 Marla plots from PKR 23 lakh · prices by sector, checked {checkedOn}.
+              Located 5 Marla plots from PKR 23 lakh · prices by sector.
             </p>
           </div>
           <Link href="/dha-gujranwala" className="shrink-0 rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
@@ -87,13 +87,13 @@ export default async function Home() {
         </h2>
         <p className="mt-2 max-w-3xl text-slate-600">
           Find a sector first, then the price. Tap any marker on the interactive map
-          below to see its plot sizes and indicative prices, checked {checkedOn}.
+          below to see its plot sizes and indicative prices.
           Switch between satellite and street view with the layer button, top right.
         </p>
 
         {/* DHA map — interactive Leaflet map on our own site */}
         <div className="mt-6">
-          <DhaLeafletMap sectors={dhaSectors} checkedOn={checkedOn} />
+          <DhaLeafletMap sectors={dhaSectors} />
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href="/dha-gujranwala" className="inline-block rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">
@@ -115,7 +115,7 @@ export default async function Home() {
             <h2 className="mt-2 text-2xl font-extrabold text-slate-900">DHA · DC Colony · Citi Housing · Garden Town &amp; 3 more areas</h2>
             <p className="mt-2 max-w-xl text-slate-600">
               The 7 Gujranwala areas we cover, with indicative prices — from Ajwa City 5 Marla plots at
-              PKR 23 lakh to DHA Executive Block 1 Kanal plots. Checked 3 Dec 2026.
+              PKR 23 lakh to DHA Executive Block 1 Kanal plots.
             </p>
           </div>
           <Link href="/gujranwala-areas" className="shrink-0 rounded-full bg-brand-600 px-6 py-3 font-bold text-white hover:bg-brand-700">

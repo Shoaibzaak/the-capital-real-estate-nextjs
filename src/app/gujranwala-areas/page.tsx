@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { agency, formatLakh } from "@/data/projects";
-import { CHECKED_ON, gujranwalaAreas, gujranwalaSources } from "@/data/gujranwala-areas";
+import { gujranwalaAreas, gujranwalaSources } from "@/data/gujranwala-areas";
 
 export const metadata: Metadata = {
   title: "All Gujranwala Societies — DHA, DC Colony, Citi Housing & More | The Capital Real Estate",
   description:
-    "Property in 7 Gujranwala areas: DHA Gujranwala, DC Colony, Citi Housing, Garden Town, GEPCO Town, Ajwa City and Royal Palm City — indicative prices checked 3 Dec 2026.",
+    "Property in 7 Gujranwala areas: DHA Gujranwala, DC Colony, Citi Housing, Garden Town, GEPCO Town, Ajwa City and Royal Palm City — indicative prices.",
 };
 
 export default function GujranwalaAreasPage() {
@@ -24,7 +24,7 @@ export default function GujranwalaAreasPage() {
       </p>
 
       <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-        <strong>Indicative prices — checked {CHECKED_ON}.</strong> These are asking ranges from
+        <strong>Indicative prices.</strong> These are asking ranges from
         our rate sheet, not live quotes and not official society prices. Rates move daily
         and depend on the exact block, corner/park-facing position and dues.
         Confirm the live rate with our office before paying anything — email{" "}
@@ -79,8 +79,7 @@ export default function GujranwalaAreasPage() {
           </Link>
         </div>
         <p className="mx-auto mt-6 max-w-2xl text-left text-xs text-red-100">
-          Sources: {gujranwalaSources.map((s) => s.name).join(" · ")}. Prices checked {CHECKED_ON}
-          from those public guides. No listing text or photo was copied from those sites.
+          Sources: {gujranwalaSources.map((s) => s.name).join(" · ")} from those public guides. No listing text or photo was copied from those sites.
         </p>
       </section>
     </div>
