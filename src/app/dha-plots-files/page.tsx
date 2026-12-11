@@ -42,7 +42,32 @@ export default async function DhaPlotsFilesPage() {
         <Link href="/dha-gujranwala" className="font-bold text-brand-600 hover:underline">See the DHA Gujranwala price guide →</Link>
       </p>
 
-      <div className="mt-8 overflow-x-auto rounded-[20px] border border-slate-200 bg-white shadow-sm">
+      {/* Mobile: stacked cards — no sideways scrolling, WhatsApp on every row */}
+      <div className="mt-8 space-y-4 md:hidden">
+        {dhaPlotsFiles.map((p) => (
+          <div key={p.slug} className="rounded-[20px] border border-slate-200 bg-white p-5 shadow-sm">
+            <Link href={`/projects/${p.slug}`} className="text-lg font-bold leading-snug text-slate-900 hover:text-brand-600 hover:underline">
+              {p.name}
+            </Link>
+            <p className="mt-1 text-sm text-slate-600">
+              {p.configuration} · {p.location}
+            </p>
+            <p className="mt-2 text-base font-black leading-snug text-slate-900">{priceRange(p.priceFrom, p.priceTo)}</p>
+            {p.tagline && <p className="mt-1 text-sm text-slate-600">{p.tagline}</p>}
+            <a
+              href={`https://wa.me/${agency.whatsappNumber}?text=${encodeURIComponent(`Hello The Capital Real Estate, I want details of ${p.name} (${priceRange(p.priceFrom, p.priceTo)}).`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block rounded-full bg-green-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-green-700"
+            >
+              WhatsApp →
+            </a>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop: table */}
+      <div className="mt-8 hidden overflow-x-auto rounded-[20px] border border-slate-200 bg-white shadow-sm md:block">
         <table className="w-full min-w-[820px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b-2 border-brand-900/20 bg-slate-900 text-white">
